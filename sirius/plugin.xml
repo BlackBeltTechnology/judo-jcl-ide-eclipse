@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         point="org.eclipse.eef.ide.ui.eefLifecycleManagerProvider">
+      <descriptor
+            class="hu.blackbelt.judo.jcl.ide.eclipse.sirius.internal.JclSiriusEefLifecycleManagerProvider"
+            description="JCL Editor"
+            id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.properties.widget"
+            label="JCL Editor">
+      </descriptor>
+   </extension>
+
+</plugin>
