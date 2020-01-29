@@ -2,17 +2,25 @@ package hu.blackbelt.judo.jcl.ide.eclipse.sirius.runtime.eef.ui;
 
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.jface.text.IDocumentExtension4;
+import org.eclipse.jface.text.source.LineNumberRulerColumn;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.custom.StyledText;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
+import org.eclipse.xtext.ui.editor.XtextSourceViewer;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditor;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditorFactory;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditorModelAccess;
 
+import com.google.inject.Binder;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
+import com.google.inject.Module;
+
+import hu.blackbelt.judo.jcl.ide.eclipse.sirius.model.ScriptBuilderProvider;
+import hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist.SiriusJclDslProposalProvider;
+import hu.blackbelt.judo.meta.jcl.ui.contentassist.JclDslProposalProvider;
 
 public class JclSiriusWidget {
 
@@ -20,7 +28,7 @@ public class JclSiriusWidget {
 	private EmbeddedEditorFactory embeddedEditorFactory;
 
 	private Injector injector;
-	private int lineCount = 5;
+	private int lineCount = 20;
 
 	private EmbeddedEditor editor;
 	private EmbeddedEditorModelAccess editorAccess;
@@ -33,7 +41,6 @@ public class JclSiriusWidget {
 		this.self = self;
 		this.injector = injector;
 		injector.injectMembers(this);
-
 		createEditor(parent);
 	}
 
@@ -59,14 +66,11 @@ public class JclSiriusWidget {
 
 	private void createEditor(Composite parent) {
 		editedResourceProvider = new JclSiriusEditedResourceProvider(self, injector);
-		editor = embeddedEditorFactory.newEditor(this.editedResourceProvider).withParent(parent);
-		editor.getViewer().setData("self", self);
-		StyledText textWidget = editor.getViewer().getTextWidget();
-		GridData gridData = new GridData(SWT.FILL, SWT.BEGINNING, true, true);
-		gridData.heightHint = lineCount * textWidget.getLineHeight();
-		gridData.widthHint = 300;
-		gridData.horizontalIndent = 0;
-		textWidget.setLayoutData(gridData);
+		editor = embeddedEditorFactory.newEditor(this.editedResourceProvider).showErrorAndWarningAnnotations().withParent(parent);
+		XtextSourceViewer sourceViewer = editor.getViewer();
+		sourceViewer.setData("self", self);
+		sourceViewer.addVerticalRulerColumn(new LineNumberRulerColumn());
+		StyledText textWidget = sourceViewer.getTextWidget();
 		editorAccess = editor.createPartialEditor(true);
 	}
 

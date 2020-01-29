@@ -10,12 +10,12 @@ import org.eclipse.sirius.common.interpreter.api.IVariableManager;
 
 public class JclSiriusEefLifecycleManagerProvider implements IEEFLifecycleManagerProvider {
 
-	private static final String EXPRESSION_WIDGET_SUFFIX = "Expression";
+	private static final String OPERATION_WIDGET_SUFFIX = "operationBody";
 
 	@Override
 	public boolean canHandle(EEFControlDescription controlDescription) {
 		return (controlDescription instanceof EEFCustomWidgetDescription && controlDescription.getIdentifier() != null
-				&& controlDescription.getIdentifier().endsWith(EXPRESSION_WIDGET_SUFFIX));
+				&& controlDescription.getIdentifier().endsWith(OPERATION_WIDGET_SUFFIX));
 	}
 
 	@Override
