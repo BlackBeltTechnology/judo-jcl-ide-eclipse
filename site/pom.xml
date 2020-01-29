@@ -39,26 +39,57 @@
                         <configuration>
                             <file>${project.basedir}/category.xml</file>
                             <replacements>
-                                <!-- ESM-->
+                                <!-- EMF Genmodel Generator -->
                                 <replacement>
-                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-esm\/)(.*?)(\")</token>
-                                    <value>repository-reference location="$2$3${judo-meta-esm-version}"</value>
+                                    <token>(repository-reference\ location\=\")(.*?)(emf-genmodel-generator\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${emf-genmodel-generator-version}"</value>
                                 </replacement>
-                                 <!-- Expression-->
+                                <!-- Judo Genmodel Generator -->
                                 <replacement>
-                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-expression\/)(.*?)(\")</token>
-                                    <value>repository-reference location="$2$3${judo-meta-expression-version}"</value>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-genmodel-generator\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-genmodel-generator-version}"</value>
                                 </replacement>
+                                <!-- Epsilon Runtime -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(epsilon-runtime-eclipse\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${epsilon-runtime-eclipse-version}"</value>
+                                </replacement>
+
                                 <!-- JQL-->
                                 <replacement>
                                     <token>(repository-reference\ location\=\")(.*?)(judo-meta-jql\/)(.*?)(\")</token>
                                     <value>repository-reference location="$2$3${judo-meta-jql-version}"</value>
                                 </replacement>
+
                                 <!-- JCL-->
                                 <replacement>
                                     <token>(repository-reference\ location\=\")(.*?)(judo-meta-jcl\/)(.*?)(\")</token>
                                     <value>repository-reference location="$2$3${judo-meta-jcl-version}"</value>
-                                </replacement>                                
+                                </replacement>
+
+                                <!-- ESM -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-esm\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-esm-version}"</value>
+                                </replacement>
+
+                                <!-- Measure -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-measure\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-measure-version}"</value>
+                                </replacement>
+
+                                <!-- Expression -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-expression\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-expression-version}"</value>
+                                </replacement>
+
+                                <!-- Script -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-script\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-script-version}"</value>
+                                </replacement>
 
                             </replacements>
                             <regex>true</regex>
