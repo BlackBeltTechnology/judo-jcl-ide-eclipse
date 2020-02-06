@@ -33,7 +33,7 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 	private void init(ContentAssistContext context) {
 		EObject currentElem = getCurrentElem(context);
 		if (scriptBuilderProvider == null) {
-			scriptBuilderProvider = new ScriptBuilderProvider(currentElem);
+			scriptBuilderProvider = new ScriptBuilderProvider(currentElem.eContainer());
 		}
 	}
 
