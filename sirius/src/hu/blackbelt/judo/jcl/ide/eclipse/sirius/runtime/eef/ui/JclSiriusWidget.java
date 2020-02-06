@@ -52,7 +52,7 @@ public class JclSiriusWidget {
 		
 	}
 
-	private void resetDirty() {
+	public void resetDirty() {
 		this.modificationStamp = retrieveModificationStamp();
 	}
 
@@ -61,7 +61,7 @@ public class JclSiriusWidget {
 	}
 
 	public boolean isDirty() {
-		return this.modificationStamp != retrieveModificationStamp();
+		return modificationStamp != -1 && modificationStamp != retrieveModificationStamp();
 	}
 
 	private void createEditor(Composite parent) {

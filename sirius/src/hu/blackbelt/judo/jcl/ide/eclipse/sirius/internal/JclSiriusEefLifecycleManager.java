@@ -67,10 +67,15 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 		widget.getControl().setLayoutData(layoutData);
 		controller = new JclSiriusController(description, variableManager, interpreter, editingContextAdapter);
 	}
-
+	
 	@Override
 	public void refresh() {
+		if (widget.isDirty()) {
+			commit(widget.getText());
+			widget.resetDirty();
+		}
 		controller.refresh();
+		setEnabled(super.isEnabled());
 	}
 
 	@Override
@@ -86,6 +91,7 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 	public void aboutToBeHidden() {
 		if (widget.isDirty()) {
 			commit(widget.getText());
+			widget.resetDirty();
 		}
 
 		controller.removeValueConsumer();
