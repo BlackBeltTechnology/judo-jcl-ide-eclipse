@@ -20,6 +20,8 @@ import com.google.inject.Module;
 
 import hu.blackbelt.judo.jcl.ide.eclipse.sirius.model.ScriptBuilderProvider;
 import hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist.SiriusJclDslProposalProvider;
+import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.impl.OperationImpl;
 import hu.blackbelt.judo.meta.jcl.ui.contentassist.JclDslProposalProvider;
 
 public class JclSiriusWidget {
@@ -40,6 +42,10 @@ public class JclSiriusWidget {
 	public JclSiriusWidget(EObject self, Composite parent, Injector injector) {
 		this.self = self;
 		this.injector = injector;
+		Operation operation = (Operation) self;
+		if (operation.getBody() == null) {
+				operation.setBody("");
+		}
 		injector.injectMembers(this);
 		createEditor(parent);
 	}
