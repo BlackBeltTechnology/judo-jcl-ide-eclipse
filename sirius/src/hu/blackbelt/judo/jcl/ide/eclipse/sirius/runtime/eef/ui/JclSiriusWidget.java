@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.jcl.ide.eclipse.sirius.runtime.eef.ui;
 
+import org.eclipse.eef.core.api.EditingContextAdapter;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.jface.text.IDocumentExtension4;
 import org.eclipse.jface.text.source.LineNumberRulerColumn;
@@ -36,16 +37,23 @@ public class JclSiriusWidget {
 	private EmbeddedEditorModelAccess editorAccess;
 	private JclSiriusEditedResourceProvider editedResourceProvider;
 	private EObject self;
-
+	private EditingContextAdapter editingContextAdapter;
+	
 	private long modificationStamp = IDocumentExtension4.UNKNOWN_MODIFICATION_STAMP;
 
-	public JclSiriusWidget(EObject self, Composite parent, Injector injector) {
+	public JclSiriusWidget(EObject self, Composite parent, Injector injector, EditingContextAdapter editingContextAdapter) {
 		this.self = self;
 		this.injector = injector;
-		Operation operation = (Operation) self;
-		if (operation.getBody() == null) {
-				operation.setBody("");
-		}
+		this.editingContextAdapter = editingContextAdapter;
+		
+		editingContextAdapter.performModelChange(() -> {
+			if (self instanceof Operation) {
+				Operation operation = (Operation) self;
+				if (operation.getBody() == null) {
+						operation.setBody("");
+				}
+			}
+		});
 		injector.injectMembers(this);
 		createEditor(parent);
 	}
