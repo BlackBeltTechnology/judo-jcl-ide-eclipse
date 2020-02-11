@@ -61,7 +61,7 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 
 	@Override
 	protected void createMainControl(Composite parent, IEEFFormContainer formContainer) {
-		widget = new JclSiriusWidget(self, parent, injector);
+		widget = new JclSiriusWidget(self, parent, injector, editingContextAdapter);
 		GridData layoutData = new GridData(SWT.FILL, SWT.FILL, true, true);
 		layoutData.heightHint = widget.getTextWidget().getLineHeight() * 20;
 		widget.getControl().setLayoutData(layoutData);
