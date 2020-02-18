@@ -37,23 +37,12 @@ public class JclSiriusWidget {
 	private EmbeddedEditorModelAccess editorAccess;
 	private JclSiriusEditedResourceProvider editedResourceProvider;
 	private EObject self;
-	private EditingContextAdapter editingContextAdapter;
 	
 	private long modificationStamp = IDocumentExtension4.UNKNOWN_MODIFICATION_STAMP;
 
-	public JclSiriusWidget(EObject self, Composite parent, Injector injector, EditingContextAdapter editingContextAdapter) {
+	public JclSiriusWidget(EObject self, Composite parent, Injector injector) {
 		this.self = self;
 		this.injector = injector;
-		this.editingContextAdapter = editingContextAdapter;
-		
-		editingContextAdapter.performModelChange(() -> {
-			if (self instanceof Operation) {
-				Operation operation = (Operation) self;
-				if (operation.getBody() == null) {
-						operation.setBody("");
-				}
-			}
-		});
 		injector.injectMembers(this);
 		createEditor(parent);
 	}
