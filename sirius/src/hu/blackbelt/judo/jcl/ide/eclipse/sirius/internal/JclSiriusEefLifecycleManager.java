@@ -20,6 +20,8 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.sirius.common.interpreter.api.IInterpreter;
 import org.eclipse.sirius.common.interpreter.api.IVariableManager;
 import org.eclipse.swt.SWT;
+import org.eclipse.swt.events.FocusEvent;
+import org.eclipse.swt.events.FocusListener;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
@@ -85,6 +87,17 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 			widget.setValue((String)newValue);
 		};
 		controller.onNewValue(newValueConsumer);
+		widget.getControl().addFocusListener(new FocusListener() {
+			
+			@Override
+			public void focusLost(FocusEvent e) {
+				refresh();
+			}
+			
+			@Override
+			public void focusGained(FocusEvent e) {
+			}
+		});
 	}
 
 	@Override
