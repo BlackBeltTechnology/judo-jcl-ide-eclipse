@@ -2,6 +2,7 @@ package hu.blackbelt.judo.jcl.ide.eclipse.sirius.runtime.eef.ui;
 
 import org.eclipse.eef.core.api.EditingContextAdapter;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.jface.resource.JFaceResources;
 import org.eclipse.jface.text.IDocumentExtension4;
 import org.eclipse.jface.text.source.LineNumberRulerColumn;
 import org.eclipse.swt.SWT;
@@ -74,6 +75,7 @@ public class JclSiriusWidget {
 		sourceViewer.setData("self", self);
 		sourceViewer.addVerticalRulerColumn(new LineNumberRulerColumn());
 		StyledText textWidget = sourceViewer.getTextWidget();
+		textWidget.setFont(JFaceResources.getTextFont());
 		editorAccess = editor.createPartialEditor(true);
 	}
 
