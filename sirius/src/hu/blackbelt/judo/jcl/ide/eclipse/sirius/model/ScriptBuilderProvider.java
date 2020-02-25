@@ -11,6 +11,7 @@ import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
 import hu.blackbelt.judo.meta.expression.support.ExpressionModelResourceSupport;
+import hu.blackbelt.judo.meta.script.adapters.esm.EsmScriptExpressionModelAdapter;
 import hu.blackbelt.judo.meta.script.adapters.esm.EsmScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 
@@ -26,7 +27,7 @@ public class ScriptBuilderProvider {
 			ExpressionModelResourceSupport expressionModelResourceSupport = ExpressionModelResourceSupport
 					.expressionModelResourceSupportBuilder().uri(URI.createURI("urn:sirius.judo-meta-expression"))
 					.build();
-			modelAdapter = new EsmModelAdapter(esmResourceSet, esmResourceSet);
+			modelAdapter = new EsmScriptExpressionModelAdapter(esmResourceSet, esmResourceSet);
 			typeName = modelAdapter.getTypeName((NamespaceElement) currentElem).get();
 			JqlExpressionBuilder expressionBuilder = new JqlExpressionBuilder<>(modelAdapter,
 					expressionModelResourceSupport.getResource());
@@ -41,6 +42,10 @@ public class ScriptBuilderProvider {
 
 	public TypeName getTypeName() {
 		return typeName;
+	}
+	
+	public EsmModelAdapter getModelAdapter() {
+		return modelAdapter;
 	}
 	
 }
