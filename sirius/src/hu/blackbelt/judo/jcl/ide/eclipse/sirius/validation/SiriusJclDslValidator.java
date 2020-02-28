@@ -29,6 +29,8 @@ public class SiriusJclDslValidator extends JclDslValidator {
 				} else {
 					error("" + e.getMessage(), e.getJclObject(), null);
 				}
+			} catch (Exception e) {
+				error("" + e.getMessage(), null);
 			}
 		}
 	}

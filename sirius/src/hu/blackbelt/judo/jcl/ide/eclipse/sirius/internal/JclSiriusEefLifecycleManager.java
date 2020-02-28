@@ -24,6 +24,8 @@ import org.eclipse.swt.events.FocusEvent;
 import org.eclipse.swt.events.FocusListener;
 import org.eclipse.swt.events.KeyEvent;
 import org.eclipse.swt.events.KeyListener;
+import org.eclipse.swt.events.ModifyEvent;
+import org.eclipse.swt.events.ModifyListener;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
@@ -90,35 +92,17 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 			widget.setValue((String)newValue);
 		};
 		controller.onNewValue(newValueConsumer);
-		widget.getControl().addFocusListener(new FocusListener() {
-			
-			@Override
-			public void focusLost(FocusEvent e) {
-				if (widget.isDirty()) {
-					commit(widget.getText());
-					widget.resetDirty();
-				}
-			}
-			
-			@Override
-			public void focusGained(FocusEvent e) {
-			}
-		});
-		widget.getControl().addKeyListener(new KeyListener() {
-			
-			@Override
-			public void keyReleased(KeyEvent e) {
-				if (widget.isDirty()) {
-					commit(widget.getText());
-					widget.resetDirty();
-				}
-			}
-			
-			@Override
-			public void keyPressed(KeyEvent e) {
-			}
-		});
 		
+		widget.getTextWidget().addModifyListener(new ModifyListener() {
+			
+			@Override
+			public void modifyText(ModifyEvent e) {
+				if (widget.isDirty()) {
+					commit(widget.getText());
+					widget.resetDirty();
+				}
+			}
+		});
 	}
 
 	@Override
