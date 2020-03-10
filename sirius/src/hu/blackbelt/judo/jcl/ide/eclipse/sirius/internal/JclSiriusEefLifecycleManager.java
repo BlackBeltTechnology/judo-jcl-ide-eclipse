@@ -29,6 +29,7 @@ import org.eclipse.swt.events.ModifyListener;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
+import org.eclipse.xtext.ui.editor.model.IXtextModelListener;
 
 import com.google.inject.Injector;
 
@@ -46,7 +47,8 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 	private JclSiriusWidget widget;
 	private EObject self;
 	private Consumer<Object> newValueConsumer;
-	private Composite parent;
+	private IXtextModelListener modelListener;
+
 
 	public JclSiriusEefLifecycleManager(EEFCustomWidgetDescription controlDescription, IVariableManager variableManager,
 			IInterpreter interpreter, EditingContextAdapter editingContextAdapter) {
@@ -77,11 +79,9 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 	
 	@Override
 	public void refresh() {
-		if (widget.isDirty()) {
-			commit(widget.getText());
-			widget.resetDirty();
+		if (!widget.isDirty() || widget.isNew()) {
+			controller.refresh();
 		}
-		controller.refresh();
 		setEnabled(super.isEnabled());
 	}
 
@@ -92,17 +92,10 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 			widget.setValue((String)newValue);
 		};
 		controller.onNewValue(newValueConsumer);
-		
-		widget.getTextWidget().addModifyListener(new ModifyListener() {
-			
-			@Override
-			public void modifyText(ModifyEvent e) {
-				if (widget.isDirty()) {
-					commit(widget.getText());
-					widget.resetDirty();
-				}
-			}
-		});
+		modelListener = (resource) -> {
+			commit(widget.getText());
+		};
+		widget.getDocument().addModelListener(modelListener);
 	}
 
 	@Override
