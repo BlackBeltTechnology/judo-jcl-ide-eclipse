@@ -14,6 +14,7 @@ import org.eclipse.xtext.ui.editor.XtextSourceViewer;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditor;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditorFactory;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditorModelAccess;
+import org.eclipse.xtext.ui.editor.model.XtextDocument;
 
 import com.google.inject.Binder;
 import com.google.inject.Inject;
@@ -41,11 +42,14 @@ public class JclSiriusWidget {
 	
 	private long modificationStamp = IDocumentExtension4.UNKNOWN_MODIFICATION_STAMP;
 
+	private Composite parent;
+
 	public JclSiriusWidget(EObject self, Composite parent, Injector injector) {
 		this.self = self;
+		this.parent = parent;
 		this.injector = injector;
 		injector.injectMembers(this);
-		createEditor(parent);
+		createEditor();
 	}
 
 	public void setValue(String newValue) {
@@ -53,11 +57,14 @@ public class JclSiriusWidget {
 			this.editorAccess.updateModel(newValue);
 			resetDirty();
 		}
-		
 	}
 
 	public void resetDirty() {
 		this.modificationStamp = retrieveModificationStamp();
+	}
+	
+	public boolean isNew() {
+		return modificationStamp == -1;
 	}
 
 	private long retrieveModificationStamp() {
@@ -68,15 +75,17 @@ public class JclSiriusWidget {
 		return modificationStamp != -1 && modificationStamp != retrieveModificationStamp();
 	}
 
-	private void createEditor(Composite parent) {
-		editedResourceProvider = new JclSiriusEditedResourceProvider(self, injector);
-		editor = embeddedEditorFactory.newEditor(this.editedResourceProvider).showErrorAndWarningAnnotations().withParent(parent);
-		XtextSourceViewer sourceViewer = editor.getViewer();
-		sourceViewer.setData("self", self);
-		sourceViewer.addVerticalRulerColumn(new LineNumberRulerColumn());
-		StyledText textWidget = sourceViewer.getTextWidget();
-		textWidget.setFont(JFaceResources.getTextFont());
-		editorAccess = editor.createPartialEditor(true);
+	private void createEditor() {
+		if (editor == null) {
+			editedResourceProvider = new JclSiriusEditedResourceProvider(self, injector);
+			editor = embeddedEditorFactory.newEditor(this.editedResourceProvider).showErrorAndWarningAnnotations().withParent(parent);
+			XtextSourceViewer sourceViewer = editor.getViewer();
+			sourceViewer.setData("self", self);
+			sourceViewer.addVerticalRulerColumn(new LineNumberRulerColumn());
+			StyledText textWidget = sourceViewer.getTextWidget();
+			textWidget.setFont(JFaceResources.getTextFont());
+			editorAccess = editor.createPartialEditor(true);
+		}
 	}
 
 	public Control getControl() {
@@ -90,6 +99,14 @@ public class JclSiriusWidget {
 
 	public StyledText getTextWidget() {
 		return editor != null ? editor.getViewer().getTextWidget() : null;
+	}
+	
+	public XtextDocument getDocument() {
+		return editor == null ? null : editor.getDocument();
+	}
+
+	public void dispose() {		
+		getTextWidget().dispose();
 	}
 
 }
