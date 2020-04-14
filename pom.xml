@@ -4,7 +4,7 @@
     <groupId>hu.blackbelt.judo</groupId>
     <artifactId>hu.blackbelt.judo.jcl.ide.eclipse</artifactId>
     <packaging>pom</packaging>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.1.0-SNAPSHOT</version>
 
     <name>Judo :: Jcl :: IDE Eclipse</name>
 
@@ -78,11 +78,11 @@
 
         <emf-genmodel-generator-version>1.0.0</emf-genmodel-generator-version>
         <judo-genmodel-generator-version>1.0.0</judo-genmodel-generator-version>
-        <judo-meta-jcl-version>1.0.0.20200319_173302_fd18b9e_develop</judo-meta-jcl-version>
-        <judo-meta-jql-version>1.0.0.20200319_170739_d1bbf97_develop</judo-meta-jql-version>
-        <judo-meta-esm-version>1.1.0.20200320_082437_c02dfda_develop</judo-meta-esm-version>
-        <judo-meta-expression-version>1.0.0.20200320_135737_3a54ed1_develop</judo-meta-expression-version>
-        <judo-meta-script-version>1.0.0.20200320_141047_bc189fa_develop</judo-meta-script-version>
+        <judo-meta-jcl-version>1.0.1.20200403_160145_e1da907_develop</judo-meta-jcl-version>
+        <judo-meta-jql-version>1.0.1.20200403_152428_8c86f5e_develop</judo-meta-jql-version>
+        <judo-meta-esm-version>1.1.0.20200407_004409_45dc4e8_develop</judo-meta-esm-version>
+        <judo-meta-expression-version>1.0.1.20200407_105633_5dd0d49_develop</judo-meta-expression-version>
+        <judo-meta-script-version>1.0.1.20200406_143638_827ec8d_develop</judo-meta-script-version>
         <judo-meta-measure-version>1.0.0.20200319_171617_08a456f_develop</judo-meta-measure-version>
 
 
