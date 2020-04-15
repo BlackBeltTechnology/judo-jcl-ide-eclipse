@@ -1,0 +1,16 @@
+context ESMJCL!Operation {
+
+    constraint ScriptValid {
+    
+    	guard: not self.customImplementation
+    
+    	check {
+    		var errors = jclValidator.isOk(self);
+    		return errors == null;
+    	}
+    	message {
+    		return "Error when building script: " + errors;
+    	}
+    }
+   
+}

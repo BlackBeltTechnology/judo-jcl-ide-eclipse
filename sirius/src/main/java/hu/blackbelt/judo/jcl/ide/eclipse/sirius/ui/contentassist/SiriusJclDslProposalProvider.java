@@ -19,7 +19,6 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.type.DataType;
 import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction;
-import hu.blackbelt.judo.meta.jcl.jcldsl.JclNavigationExpression;
 import hu.blackbelt.judo.meta.jcl.ui.contentassist.AbstractJclDslProposalProvider;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
 import hu.blackbelt.judo.meta.script.Script;
@@ -123,8 +122,6 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 //			dataTypeStream(context).forEach(e -> {
 //				acceptor.accept(createCompletionProposal(((DataType) e).getFQName(), context));
 //			});
-		} else if (jclElem instanceof JclNavigationExpression) {
-			JclNavigationExpression navigation = (JclNavigationExpression) jclElem;
 		}
 		super.complete_QualifiedName(jclElem, ruleCall, context, acceptor);
 

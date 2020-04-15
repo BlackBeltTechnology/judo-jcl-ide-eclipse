@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.jcl.ide.eclipse.sirius.validation;
 
+import java.util.List;
+
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.xtext.validation.Check;
 
@@ -13,25 +15,22 @@ import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingError;
 
 public class SiriusJclDslValidator extends JclDslValidator {
 
+	private final JclScriptBuildingValidator jclScriptBuildingValidator = new JclScriptBuildingValidator();
+
 	@Check
 	public void collectScriptBuildingErrors(JclAction call) {
 		if (call.eContainer() == null) {
-			EObject currentOperation = ResourceHelper.getCurrentElem(call);			
-			ScriptBuilderProvider scriptBuilderProvider = new ScriptBuilderProvider(currentOperation.eContainer());
-			try {
-				scriptBuilderProvider.getScriptBuilder().createScript(call, scriptBuilderProvider.getTypeName(),
-						((Operation) currentOperation).getName());
-			} catch (JclScriptBuildException e) {
-				if (!e.getErrors().isEmpty()) {
-					for (JclScriptBuildingError error : e.getErrors()) {
-						error(error.getDescription(), error.getJclObject(), null);
-					}
+			EObject currentOperation = ResourceHelper.getCurrentElem(call);
+			List<JclScriptBuildingValidationError> errors = jclScriptBuildingValidator.collectScriptBuildingErrors(call,
+					currentOperation);
+			for (JclScriptBuildingValidationError error : errors) {
+				if (error.getSource() != null) {
+					error(error.getDescription(), error.getSource(), null);
 				} else {
-					error("" + e.getMessage(), e.getJclObject(), null);
+					error(error.getDescription(), null);
 				}
-			} catch (Exception e) {
-				error("" + e.getMessage(), null);
 			}
+
 		}
 	}
 }

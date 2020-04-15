@@ -1,0 +1,6 @@
+import "esmjcl.evl";
+
+pre {
+  var jclValidator = new Native("hu.blackbelt.judo.jcl.ide.eclipse.sirius.validation.JclEvlValidator");
+  
+}
