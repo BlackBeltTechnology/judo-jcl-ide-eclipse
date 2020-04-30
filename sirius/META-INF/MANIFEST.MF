@@ -25,7 +25,8 @@ Require-Bundle: org.eclipse.ui;bundle-version="3.113.0",
  hu.blackbelt.judo.meta.jcl.model,
  hu.blackbelt.judo.meta.jql.model,
  hu.blackbelt.judo.meta.jcl.ide.ui,
- hu.blackbelt.judo.meta.jql.ide.ui
+ hu.blackbelt.judo.meta.jql.ide.ui,
+ hu.blackbelt.judo.meta.jcl.ide.common
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Automatic-Module-Name: hu.blackbelt.judo.jcl.ide.eclipse.sirius
 Bundle-ActivationPolicy: lazy
@@ -38,3 +39,4 @@ Import-Package: hu.blackbelt.judo.meta.expression,
  hu.blackbelt.judo.meta.script.adapters,
  hu.blackbelt.judo.meta.script.adapters.esm,
  hu.blackbelt.judo.meta.script.builder.jcl
+Export-Package: hu.blackbelt.judo.jcl.ide.eclipse.sirius
