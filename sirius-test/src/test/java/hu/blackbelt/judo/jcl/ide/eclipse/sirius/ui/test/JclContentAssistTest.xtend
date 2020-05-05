@@ -27,7 +27,7 @@ class JclContentAssistTest extends AbstractContentAssistTest {
 	 * This way we can make it use the judo-jcl-ide-eclipse overrides.
 	 */
 	@Inject
-    private Provider<XtextResourceSet> resourceSetProvider;
+    Provider<XtextResourceSet> resourceSetProvider;
 
 	@Inject
 	IResourceFactory resourceFactory;
@@ -35,7 +35,7 @@ class JclContentAssistTest extends AbstractContentAssistTest {
 	@Test def void testImportCompletion() {
 		newBuilder.append('var demo::').assertText('asdf')
 	}
-
+	
 	override getResourceFor(InputStream stream) {
 		val set = resourceSetProvider.get();
         super.initializeTypeProvider(set);
