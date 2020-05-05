@@ -10,14 +10,6 @@ import hu.blackbelt.judo.meta.jcl.validation.JclDslValidator;
 
 public class SiriusJclDslRuntimeModule extends JclDslRuntimeModule {
 
-	public static class MyJclDslParser extends JclDslParser {
-		
-		public MyJclDslParser() {
-			System.out.println("Hello MyJclDslParser");
-		}
-		
-	}
-	
 	@Override
 	@SingletonBinding(eager=true)
 	public Class<? extends JclDslValidator> bindJclDslValidator() {
@@ -27,7 +19,7 @@ public class SiriusJclDslRuntimeModule extends JclDslRuntimeModule {
 	@Override
 	@SingletonBinding(eager=true)
 	public Class<? extends IParser> bindIParser() {
-		return MyJclDslParser.class;
+		return JclDslParser.class;
 	}
 	
 }
