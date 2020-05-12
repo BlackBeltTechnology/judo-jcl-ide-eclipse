@@ -36,10 +36,10 @@ public class JclSiriusEditedResourceProvider implements IEditedResourceProvider 
 	@Named(Constants.FILE_EXTENSIONS)
 	private String fileExtension;
 
-	private EObject self;
+	private EObject currentOperation;
 
 	public JclSiriusEditedResourceProvider(EObject self, Injector injector) {
-		this.self = self;
+		this.currentOperation = self;
 		injector.injectMembers(this);
 	}
 	
@@ -47,7 +47,7 @@ public class JclSiriusEditedResourceProvider implements IEditedResourceProvider 
 	public XtextResource createResource() {
 		XtextResourceSet resourceSet = this.resourceSetProvider.get();
 		resourceSet.setClasspathURIContext(getClass());
-		EObject model = self;
+		EObject model = currentOperation;
 		while (!(model.eContainer() == null || model instanceof Model)) {
 			model = model.eContainer();
 		}		
@@ -75,18 +75,18 @@ public class JclSiriusEditedResourceProvider implements IEditedResourceProvider 
 	}
 
 	private Resource createSelfPathResource(EObject model) {
-		String fragmentPath = EcoreUtil.getRelativeURIFragmentPath(model, self);
+		String fragmentPath = EcoreUtil.getRelativeURIFragmentPath(model, currentOperation);
 		SimpleAnyType wrapper = XMLTypeFactory.eINSTANCE.createSimpleAnyType();
 		wrapper.setInstanceType(EcorePackage.eINSTANCE.getEString());
 		wrapper.setValue(fragmentPath);
-		Resource selfPathResource = this.resourceFactory.createResource(URI.createURI("self_path_synthetic"));
+		Resource selfPathResource = this.resourceFactory.createResource(URI.createURI("path_synthetic"));
 		selfPathResource.getContents().add(wrapper);
 		return selfPathResource;
 	}
 
 	private void addResources(XtextResourceSet resourceSet, Resource modelResource, Resource selfPathResource,
 			XtextResource xtextResource) {
-		TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(self);
+		TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);
 		domain.getCommandStack().execute(new RecordingCommand(domain) {
 			@Override
 			protected void doExecute() {

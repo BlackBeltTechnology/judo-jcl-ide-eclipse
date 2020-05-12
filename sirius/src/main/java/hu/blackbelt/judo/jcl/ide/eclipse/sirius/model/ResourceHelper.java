@@ -7,9 +7,9 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 
 public class ResourceHelper {
 
-	public static EObject getCurrentElem(EObject jclElem) {
+	public static EObject getCurrentOperation(EObject jclElem) {
 		EObject modelRoot = getModel(jclElem);
-		Resource pathResource = jclElem.eResource().getResourceSet().getResource(URI.createURI("self_path_synthetic"), false);
+		Resource pathResource = jclElem.eResource().getResourceSet().getResource(URI.createURI("path_synthetic"), false);
 		EObject wrapper = pathResource.getEObject("/");
 		String path = (String) wrapper.eGet(wrapper.eClass().getEStructuralFeature("value"));
 		return EcoreUtil.getEObject(modelRoot, path);

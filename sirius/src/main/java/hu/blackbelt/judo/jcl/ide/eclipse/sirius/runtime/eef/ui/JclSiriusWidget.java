@@ -38,14 +38,14 @@ public class JclSiriusWidget {
 	private EmbeddedEditor editor;
 	private EmbeddedEditorModelAccess editorAccess;
 	private JclSiriusEditedResourceProvider editedResourceProvider;
-	private EObject self;
+	private EObject currentOperation;
 	
 	private long modificationStamp = IDocumentExtension4.UNKNOWN_MODIFICATION_STAMP;
 
 	private Composite parent;
 
-	public JclSiriusWidget(EObject self, Composite parent, Injector injector) {
-		this.self = self;
+	public JclSiriusWidget(EObject currentOperation, Composite parent, Injector injector) {
+		this.currentOperation = currentOperation;
 		this.parent = parent;
 		this.injector = injector;
 		injector.injectMembers(this);
@@ -77,10 +77,10 @@ public class JclSiriusWidget {
 
 	private void createEditor() {
 		if (editor == null) {
-			editedResourceProvider = new JclSiriusEditedResourceProvider(self, injector);
+			editedResourceProvider = new JclSiriusEditedResourceProvider(currentOperation, injector);
 			editor = embeddedEditorFactory.newEditor(this.editedResourceProvider).showErrorAndWarningAnnotations().withParent(parent);
 			XtextSourceViewer sourceViewer = editor.getViewer();
-			sourceViewer.setData("self", self);
+			sourceViewer.setData("currentOperation", currentOperation);
 			sourceViewer.addVerticalRulerColumn(new LineNumberRulerColumn());
 			StyledText textWidget = sourceViewer.getTextWidget();
 			textWidget.setFont(JFaceResources.getTextFont());

@@ -20,7 +20,7 @@ public class SiriusJclDslValidator extends JclDslValidator {
 	@Check
 	public void collectScriptBuildingErrors(JclAction call) {
 		if (call.eContainer() == null) {
-			EObject currentOperation = ResourceHelper.getCurrentElem(call);
+			EObject currentOperation = ResourceHelper.getCurrentOperation(call);
 			List<JclScriptBuildingValidationError> errors = jclScriptBuildingValidator.collectScriptBuildingErrors(call,
 					currentOperation);
 			for (JclScriptBuildingValidationError error : errors) {

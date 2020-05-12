@@ -101,7 +101,7 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 		Script script;
 		try {
 			script = scriptBuilderProvider.getScriptBuilder().createScript((JclAction) jclRoot, scriptBuilderProvider.getTypeName(), 
-					((Operation)ResourceHelper.getCurrentElem(jclRoot)).getName());
+					((Operation)ResourceHelper.getCurrentOperation(jclRoot)).getName());
 		} catch (JclScriptBuildException e) {
 			script = e.getPartialScript();
 		}
@@ -129,7 +129,7 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 
 	private EObject getCurrentElem(ContentAssistContext context) {
 		XtextSourceViewer viewer = (XtextSourceViewer) context.getViewer();
-		return (EObject) viewer.getData("self");
+		return (EObject) viewer.getData("currentOperation");
 	}
 
 }

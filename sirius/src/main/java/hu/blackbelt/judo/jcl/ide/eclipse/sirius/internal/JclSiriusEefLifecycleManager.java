@@ -45,7 +45,7 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 	private EEFCustomWidgetDescription description;
 	private JclSiriusController controller;
 	private JclSiriusWidget widget;
-	private EObject self;
+	private EObject currentOperation;
 	private Consumer<Object> newValueConsumer;
 	private IXtextModelListener modelListener;
 
@@ -53,7 +53,7 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 	public JclSiriusEefLifecycleManager(EEFCustomWidgetDescription controlDescription, IVariableManager variableManager,
 			IInterpreter interpreter, EditingContextAdapter editingContextAdapter) {
 		super(variableManager, interpreter, editingContextAdapter);
-		this.self = (EObject) variableManager.getVariables().get("self");
+		this.currentOperation = (EObject) variableManager.getVariables().get("self");
 		this.description = controlDescription;
 		this.injector = new JclSiriusLanguageInjector().getInjector();
 	}
@@ -70,7 +70,7 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 
 	@Override
 	protected void createMainControl(Composite parent, IEEFFormContainer formContainer) {
-		widget = new JclSiriusWidget(self, parent, injector);
+		widget = new JclSiriusWidget(currentOperation, parent, injector);
 		GridData layoutData = new GridData(SWT.FILL, SWT.FILL, true, true);
 		layoutData.heightHint = widget.getTextWidget().getLineHeight() * 20;
 		widget.getControl().setLayoutData(layoutData);
