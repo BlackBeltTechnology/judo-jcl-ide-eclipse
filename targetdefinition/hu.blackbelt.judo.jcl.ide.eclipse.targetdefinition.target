@@ -71,7 +71,6 @@
 		  <unit id="org.eclipse.sirius.specifier.properties.feature.source.feature.group" version="0.0.0"/>
 		  <unit id="org.eclipse.sirius.specifier.source.feature.group" version="0.0.0"/>
 	  </location>	  
-	  <!--
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
 		  <unit id="hu.blackbelt.eclipse.emf.genmodel.generator.feature.feature.group" version="1.0.0"/>
 		  <repository location="https://nexus.judo.technology/repository/p2/emf-genmodel-generator/1.0.0"/>
@@ -80,7 +79,6 @@
 		  <unit id="hu.blackbelt.judo.eclipse.emf.genmodel.generator.feature.feature.group" version="1.0.0"/>
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-genmodel-generator/1.0.0"/>
 	  </location>
-	  -->
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
 		  <unit id="hu.blackbelt.epsilon.runtime.feature.feature.group" version="1.2.2"/>
 		  <repository location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.2.2"/>
