@@ -11,7 +11,6 @@ public class JclSiriusUiInjectorProvider implements IInjectorProvider {
 	@Override
 	public Injector getInjector() {
 		Injector result = Activator.getDefault().getInjector();
-		System.out.println("Returning " + result);
 		return result;
 	}
 

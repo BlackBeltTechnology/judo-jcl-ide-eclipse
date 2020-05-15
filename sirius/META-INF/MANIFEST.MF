@@ -26,7 +26,8 @@ Require-Bundle: org.eclipse.ui;bundle-version="3.113.0",
  hu.blackbelt.judo.meta.jql.model,
  hu.blackbelt.judo.meta.jcl.ide.ui,
  hu.blackbelt.judo.meta.jql.ide.ui,
- hu.blackbelt.judo.meta.jcl.ide.common
+ hu.blackbelt.judo.meta.jcl.ide.common,
+ hu.blackbelt.judo.jql.ide.eclipse.sirius
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Automatic-Module-Name: hu.blackbelt.judo.jcl.ide.eclipse.sirius
 Bundle-ActivationPolicy: lazy
