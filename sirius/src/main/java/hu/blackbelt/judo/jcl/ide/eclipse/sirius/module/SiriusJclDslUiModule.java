@@ -15,15 +15,6 @@ import hu.blackbelt.judo.meta.jcl.ide.contentassist.antlr.JclDslParser;
  */
 public class SiriusJclDslUiModule extends AbstractJclDslUiModule {
 
-	@Singleton
-	public static class MyParser extends JclDslParser {
-		
-		public MyParser() {
-			System.out.println("Hello");
-		}
-		
-	}
-	
 	public SiriusJclDslUiModule(AbstractUIPlugin plugin) {
 		super(plugin);
 	}
@@ -31,11 +22,6 @@ public class SiriusJclDslUiModule extends AbstractJclDslUiModule {
 	@Override
 	public Class<? extends IContentProposalProvider> bindIContentProposalProvider() {
 		return SiriusJclDslProposalProvider.class;
-	}
-
-	@Override
-	public Class<? extends IContentAssistParser> bindIContentAssistParser() {
-		return MyParser.class;
 	}
 
 }

@@ -1,0 +1,32 @@
+package hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+import org.eclipse.emf.ecore.EObject;
+
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider.Proposal;
+import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.expression.variable.Variable;
+import hu.blackbelt.judo.meta.script.builder.jcl.PartialScript;
+
+public class LocalVariablesProposalCollector {
+
+	public List<Proposal> getProposals(AbstractScriptProposalProvider proposalProvider, EObject model) {
+		List<Proposal> result = new ArrayList<>();
+		PartialScript<Operation> partialScript = null;
+		if (model == null) {
+			partialScript = proposalProvider.createScript("");
+		} else {
+			partialScript = proposalProvider.createScript(model);
+		}
+		if (partialScript != null) {
+			Collection<Variable> variables = partialScript.getContext().getVariables();
+			for (Variable variable : variables) {
+				result.add(new Proposal.Builder().withText(variable.getName()).build());
+			}
+		}
+		return result;
+	}
+}

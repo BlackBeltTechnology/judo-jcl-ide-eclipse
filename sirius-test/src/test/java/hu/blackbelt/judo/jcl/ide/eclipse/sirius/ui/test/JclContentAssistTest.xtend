@@ -2,10 +2,16 @@ package hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.test
 
 import com.google.inject.Inject
 import com.google.inject.Provider
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.model.ResourceHelper
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.testsupport.SiriusContentAssistTestSupport
-import hu.blackbelt.judo.meta.esm.namespace.Model
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.testsupport.SiriusContentAssistTestSupport.InteractiveDialog
+import hu.blackbelt.judo.meta.esm.operation.Operation
+import hu.blackbelt.judo.meta.esm.structure.EntityType
 import java.io.InputStream
+import java.util.List
+import java.util.function.BiFunction
 import org.eclipse.emf.common.util.URI
+import org.eclipse.jface.text.contentassist.ICompletionProposal
 import org.eclipse.xtext.resource.IResourceFactory
 import org.eclipse.xtext.resource.XtextResource
 import org.eclipse.xtext.resource.XtextResourceSet
@@ -14,6 +20,7 @@ import org.eclipse.xtext.testing.extensions.InjectionExtension
 import org.eclipse.xtext.ui.testing.AbstractContentAssistTest
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty
 import org.junit.jupiter.api.^extension.ExtendWith
 
 /**
@@ -29,7 +36,8 @@ class JclContentAssistTest extends AbstractContentAssistTest {
             "package package1": {
                 "package package1_a": {
                     "entity E1": {
-                        "member boolean1": { type: "boolean" }
+                        "member boolean1": { type: "boolean" },
+                        "operation op1": { body: "" }
                     },
                     "entity E2" : {
                         "member boolean2": { type: "boolean" }
@@ -41,23 +49,20 @@ class JclContentAssistTest extends AbstractContentAssistTest {
         }
     '''
 
-    val helper = new SiriusContentAssistTestSupport();
-    
-    Model model
+    SiriusContentAssistTestSupport helper;
 
     @BeforeEach
     def void createModel() {
-        model = helper.createModelFromJson(testModel)
-//        model = createModelFromJson(testModel);
-        var entityType = model.getElementByName("demo::package1::package1_a::E1")
-//        currentElement = (entityType as EntityType).attributes.findFirst[it | it.name.equals("boolean1")]
+        helper = new SiriusContentAssistTestSupport(testModel)
+        var entityType = helper.getModel().getElementByName("demo::package1::package1_a::E1")
+        currentElement = (entityType as EntityType).operations.findFirst[it|it.name.equals("op1")]
     }
 
-	@Test def void testImportCompletion() {
-		newBuilder.append('var demo::').assertText('asdf')
-	}
-	
-	   /*
+    @Test def void testImportCompletion() {
+        newBuilder.append('var demo::').assertProposal("package1")
+    }
+
+    /*
      * We need to replace the default resource factory with the one provided by
      * the Sirius specific injector, so we need to inject resourceFactory and resourceSetProvider here.
      * Otherwise the existing implementations would just use the default parser etc. coming from the judo-meta-jcl module.
@@ -68,14 +73,36 @@ class JclContentAssistTest extends AbstractContentAssistTest {
 
     @Inject
     IResourceFactory resourceFactory;
+
+    @Test
+    @EnabledIfSystemProperty(named="interactive", matches="true")
+    def void interactive() {
+        val dialog = new InteractiveDialog(completionListSupplier)
+        dialog.open();
+    }
+
+    var completionListSupplier = new BiFunction<String, Integer, List<ICompletionProposal>>() {
+
+        override apply(String text, Integer cursorPosition) {
+            return newBuilder.append(text).computeCompletionProposals(cursorPosition)
+        }
+
+    }
     
+    Operation currentElement
+
     override getResourceFor(InputStream stream) {
         val set = resourceSetProvider.get();
         super.initializeTypeProvider(set);
         val result = resourceFactory.createResource(URI.createURI("Test.jcl"))
         result.load(stream, null)
         set.resources.add(result)
-        result as XtextResource
+        var resource = result as XtextResource
+        var modelResource = resource.resourceSet.createResource(URI.createURI("model_synthetic"))
+        modelResource.contents.add(helper.getModel())
+        set.resources.add(modelResource)
+        set.resources.add(ResourceHelper.createCurrentElementPathResource(helper.getModel(), currentElement, resourceFactory))
+        return resource
     }
-	
+
 }
