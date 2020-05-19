@@ -4,27 +4,27 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.xtext.ui.editor.contentassist.ContentAssistContext;
 
 import hu.blackbelt.judo.jcl.ide.eclipse.sirius.model.ScriptBuilderProvider;
-import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractExpressionProposalProvider;
-import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider;
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.ExpressionProposalProviderContext;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction;
-import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
-import hu.blackbelt.judo.meta.script.Script;
+import hu.blackbelt.judo.meta.jcl.jcldsl.Statement;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
-import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext;
 import hu.blackbelt.judo.meta.script.builder.jcl.PartialScript;
 
-public abstract class AbstractScriptProposalProvider extends AbstractExpressionProposalProvider {
+public class ScriptProposalProviderContext extends ExpressionProposalProviderContext {
 
-	protected ScriptBuilderProvider scriptBuilderProvider;
-	protected Operation currentOperation; 
-	
-	public AbstractScriptProposalProvider(EObject model, ContentAssistContext context) {
-		super(model, context);
-		currentOperation = (Operation) currentProperty;
-		scriptBuilderProvider = new ScriptBuilderProvider(currentEntity);
+	private final Operation currentOperation;
+	private final ScriptBuilderProvider scriptBuilderProvider;
+
+	public ScriptProposalProviderContext(ContentAssistContext contentAssistContext) {
+		super(contentAssistContext, ScriptBuilderProvider.class);
+		currentOperation = (Operation) getCurrentProperty();
+		scriptBuilderProvider = (ScriptBuilderProvider) expressionBuilderProvider;
+	}
+
+	public Operation getCurrentOperation() {
+		return currentOperation;
 	}
 	
 	@Override
@@ -37,7 +37,11 @@ public abstract class AbstractScriptProposalProvider extends AbstractExpressionP
 	}
 	
 	public PartialScript<Operation> createScript(EObject model) {
-		return scriptBuilderProvider.getScriptBuilder().createPartialScript(model, scriptBuilderProvider.getTypeName(), 
+		EObject part = model;
+		while (!(part instanceof JclAction) && !(part instanceof Statement) && part != null) {
+			part = part.eContainer();
+		}		
+		return scriptBuilderProvider.getScriptBuilder().createPartialScript(part, scriptBuilderProvider.getTypeName(), 
 				currentOperation.getName());
 	}
 	
@@ -45,5 +49,6 @@ public abstract class AbstractScriptProposalProvider extends AbstractExpressionP
 		return scriptBuilderProvider.getScriptBuilder().createPartialScript(jclString, scriptBuilderProvider.getTypeName(), 
 				currentOperation.getName());
 	}
-	
+
+
 }

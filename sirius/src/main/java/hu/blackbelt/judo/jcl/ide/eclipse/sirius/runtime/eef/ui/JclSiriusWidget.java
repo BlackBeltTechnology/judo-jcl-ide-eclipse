@@ -80,7 +80,6 @@ public class JclSiriusWidget {
 			editedResourceProvider = new JclSiriusEditedResourceProvider(currentOperation, injector);
 			editor = embeddedEditorFactory.newEditor(this.editedResourceProvider).showErrorAndWarningAnnotations().withParent(parent);
 			XtextSourceViewer sourceViewer = editor.getViewer();
-			sourceViewer.setData("currentOperation", currentOperation);
 			sourceViewer.addVerticalRulerColumn(new LineNumberRulerColumn());
 			StyledText textWidget = sourceViewer.getTextWidget();
 			textWidget.setFont(JFaceResources.getTextFont());

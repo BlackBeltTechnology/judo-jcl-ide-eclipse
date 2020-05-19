@@ -13,13 +13,13 @@ import hu.blackbelt.judo.meta.script.builder.jcl.PartialScript;
 
 public class LocalVariablesProposalCollector {
 
-	public List<Proposal> getProposals(AbstractScriptProposalProvider proposalProvider, EObject model) {
+	public List<Proposal> getProposals(ScriptProposalProviderContext context, EObject model) {
 		List<Proposal> result = new ArrayList<>();
 		PartialScript<Operation> partialScript = null;
 		if (model == null) {
-			partialScript = proposalProvider.createScript("");
+			partialScript = context.createScript("");
 		} else {
-			partialScript = proposalProvider.createScript(model);
+			partialScript = context.createScript(model);
 		}
 		if (partialScript != null) {
 			Collection<Variable> variables = partialScript.getContext().getVariables();

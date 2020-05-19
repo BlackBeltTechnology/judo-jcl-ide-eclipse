@@ -11,6 +11,10 @@ import hu.blackbelt.judo.meta.jcl.validation.JclDslValidator;
 
 public class SiriusJclDslValidator extends JclDslValidator {
 
+	public SiriusJclDslValidator() {
+		// TODO Auto-generated constructor stub
+	}
+	
 	private final JclScriptBuildingValidator jclScriptBuildingValidator = new JclScriptBuildingValidator();
 
 	@Check

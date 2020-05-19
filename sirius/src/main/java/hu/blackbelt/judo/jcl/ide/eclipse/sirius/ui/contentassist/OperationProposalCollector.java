@@ -4,20 +4,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractExpressionProposalProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider.Proposal;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.ObjectExpression;
 
 public class OperationProposalCollector {
 
-	public List<Proposal> getProposals(AbstractExpressionProposalProvider proposalProvider, Expression expression) {
+	public List<Proposal> getProposals(ScriptProposalProviderContext proposalProvider, Expression expression) {
 		List<Proposal> result = new ArrayList<>();
 		if (expression instanceof ObjectExpression) {
 			ObjectExpression objectExpression = (ObjectExpression) expression;
-			EntityType objectType = (EntityType) objectExpression
+			TransferObjectType objectType = (TransferObjectType) objectExpression
 					.getObjectType(proposalProvider.getExpressionModelAdapter());
 			result.addAll(getEntityCompletion(objectType));
 
@@ -25,7 +24,7 @@ public class OperationProposalCollector {
 		return result;
 	}
 
-	private List<Proposal> getEntityCompletion(EntityType objectType) {
+	private List<Proposal> getEntityCompletion(TransferObjectType objectType) {
 		return objectType.eContents().stream()
 				.filter(elem -> elem instanceof Operation)
 				.map(elem -> (Operation) elem)

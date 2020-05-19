@@ -40,5 +40,6 @@ Import-Package: hu.blackbelt.judo.meta.expression,
  hu.blackbelt.judo.meta.script,
  hu.blackbelt.judo.meta.script.adapters,
  hu.blackbelt.judo.meta.script.adapters.esm,
- hu.blackbelt.judo.meta.script.builder.jcl
+ hu.blackbelt.judo.meta.script.builder.jcl,
+ hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist
 Export-Package: hu.blackbelt.judo.jcl.ide.eclipse.sirius

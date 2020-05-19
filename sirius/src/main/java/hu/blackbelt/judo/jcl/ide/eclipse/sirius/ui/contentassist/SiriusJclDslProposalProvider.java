@@ -8,41 +8,52 @@ import org.eclipse.xtext.RuleCall;
 import org.eclipse.xtext.ui.editor.contentassist.ContentAssistContext;
 import org.eclipse.xtext.ui.editor.contentassist.ICompletionProposalAcceptor;
 
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider.Proposal;
 import hu.blackbelt.judo.meta.jcl.ui.contentassist.AbstractJclDslProposalProvider;
 
 public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider {
 
+	private ScriptProposalProviderContext context;
+	
+	private ScriptProposalProviderContext getContext(ContentAssistContext contentAssistContext) {
+		if (context == null) {
+			context = new ScriptProposalProviderContext(contentAssistContext);
+		}
+		return context;
+	}
 	@Override
 	public void complete_QualifiedNameElement(EObject model, RuleCall ruleCall, ContentAssistContext context,
 			ICompletionProposalAcceptor acceptor) {
-		acceptProposals(new ScriptQualifiedNameElementCompletionProvider(model, context), context, acceptor);
+		acceptProposals(new ScriptQualifiedNameElementCompletionProvider(model, getContext(context)), context, acceptor);
 	}
 
 	@Override
 	public void complete_ExtendedCall(EObject model, RuleCall ruleCall, ContentAssistContext context,
 			ICompletionProposalAcceptor acceptor) {
-		acceptProposals(new ExtendedCallProposalProvider(model, context), context, acceptor);
+		acceptProposals(new ExtendedCallProposalProvider(model, getContext(context)), context, acceptor);
 	}
 	
 	@Override
 	public void complete_FeatureHeadName(EObject model, RuleCall ruleCall, ContentAssistContext context,
 			ICompletionProposalAcceptor acceptor) {
-		acceptProposals(new FeatureHeadNameProposalProvider(model, context), context, acceptor);
+		acceptProposals(new FeatureHeadNameProposalProvider(model, getContext(context)), context, acceptor);
 	}
 	
 	@Override
 	public void completeKeyword(Keyword keyword, ContentAssistContext contentAssistContext,
 			ICompletionProposalAcceptor acceptor) {
+//		super.completeKeyword(keyword, contentAssistContext, acceptor);
+		
 	}
 	
 
-	private void acceptProposals(AbstractScriptProposalProvider provider, ContentAssistContext context,
+	private void acceptProposals(AbstractProposalProvider<ScriptProposalProviderContext> provider, ContentAssistContext context,
 			ICompletionProposalAcceptor acceptor) {
 		for (Proposal proposal : provider.getProposals()) {
 			ICompletionProposal completionProposal = createCompletionProposal(proposal.getText(),
 					new StyledString(proposal.getDisplayText()), null, proposal.getPriority(),
-					proposal.getPrefix() != null ? proposal.getPrefix() : context.getPrefix(), context);
+					proposal.getPrefix() != null ? proposal.getPrefix() + context.getPrefix() : context.getPrefix(), context);
 			acceptor.accept(completionProposal);
 		}
 	}
