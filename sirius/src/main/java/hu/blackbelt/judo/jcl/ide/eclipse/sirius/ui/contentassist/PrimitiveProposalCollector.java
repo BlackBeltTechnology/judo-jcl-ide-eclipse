@@ -16,13 +16,11 @@ public class PrimitiveProposalCollector {
 		List<Proposal> result = new ArrayList<>();
 		Model esmModel = context.getEsmModel();
 		EsmUtils.getAllContents(esmModel, Primitive.class).forEach(primitive -> {
-			result.add(new Proposal.Builder()
-					.withText(primitive.getFQName())
-					.withDisplayText(primitive.getName())
-					.withPrefix(primitive.getFQName().replaceAll(primitive.getName()+"$", "")).build());
+			result.add(new Proposal.Builder().withText(primitive.getFQName()).withDisplayText(primitive.getFQName())
+					.build());
 		});
 		return result;
-		
+
 	}
 
 }

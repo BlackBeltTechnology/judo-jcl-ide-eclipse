@@ -13,6 +13,12 @@ import hu.blackbelt.judo.meta.script.builder.jcl.PartialScript;
 
 public class LocalVariablesProposalCollector {
 
+	private int basePriority;
+
+	public LocalVariablesProposalCollector(int basePriority) {
+		this.basePriority = basePriority;
+	}
+	
 	public List<Proposal> getProposals(ScriptProposalProviderContext context, EObject model) {
 		List<Proposal> result = new ArrayList<>();
 		PartialScript<Operation> partialScript = null;
@@ -24,7 +30,7 @@ public class LocalVariablesProposalCollector {
 		if (partialScript != null) {
 			Collection<Variable> variables = partialScript.getContext().getVariables();
 			for (Variable variable : variables) {
-				result.add(new Proposal.Builder().withText(variable.getName()).build());
+				result.add(new Proposal.Builder().withText(variable.getName()).withPriority(basePriority).build());
 			}
 		}
 		return result;

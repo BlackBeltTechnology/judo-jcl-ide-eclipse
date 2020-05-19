@@ -31,6 +31,7 @@ public class OperationProposalCollector {
 				.map(elem -> new Proposal.Builder()
 						.withText(elem.getName()+"()")
 						.withDisplayText(elem.getName() + "(" + (elem.getInput() != null ? elem.getInput().getName() : "") + ")")
+						.withImage("action.png")
 						.build())
 				.collect(Collectors.toList());
 	}
