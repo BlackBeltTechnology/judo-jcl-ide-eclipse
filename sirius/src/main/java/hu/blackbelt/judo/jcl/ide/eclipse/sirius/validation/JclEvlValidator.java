@@ -25,7 +25,7 @@ public class JclEvlValidator {
 			try {
 				JclAction call = jclParser.parseString(body);
 				List<JclScriptBuildingValidationError> scriptBuildingErrors = jclScriptBuildingValidator
-						.collectScriptBuildingErrors(call, operation);
+						.collectScriptBuildingErrors(call, operation, true);
 				if (!scriptBuildingErrors.isEmpty()) {
 					errors = scriptBuildingErrors.stream().map(JclScriptBuildingValidationError::getDescription).collect(Collectors.joining(","));
 				}

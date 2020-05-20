@@ -20,9 +20,9 @@ import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingError;
 
 public class JclScriptBuildingValidator {
 
-	public List<JclScriptBuildingValidationError> collectScriptBuildingErrors(JclAction call, EObject currentOperation) {
+	public List<JclScriptBuildingValidationError> collectScriptBuildingErrors(JclAction call, EObject currentOperation, boolean resolveDerived) {
 		List<JclScriptBuildingValidationError> errors = new ArrayList<>();
-		ScriptBuilderProvider scriptBuilderProvider = new ScriptBuilderProvider(currentOperation.eContainer());
+		ScriptBuilderProvider scriptBuilderProvider = new ScriptBuilderProvider(currentOperation.eContainer(), resolveDerived);
 		try {
 			scriptBuilderProvider.getScriptBuilder().createScript(call, scriptBuilderProvider.getTypeName(),
 					((Operation) currentOperation).getName());
