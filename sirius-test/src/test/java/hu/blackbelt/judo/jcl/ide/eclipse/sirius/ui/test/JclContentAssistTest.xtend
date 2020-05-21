@@ -32,11 +32,13 @@ class JclContentAssistTest extends AbstractContentAssistTest {
 
     val testModel = '''
         {
-            "type Boolean": { name: "boolean" },
+            "package types" : {
+                "type Boolean": { name: "Boolean" }
+            },
             "package package1": {
-                "package package1_a": {
+                "package es": {
                     "entity E1": {
-                        "member boolean1": { type: "boolean" },
+                        "member boolean1": { type: "Boolean" },
                         "operation op1": { body: "" }
                     },
                     "entity E2" : {
@@ -54,12 +56,25 @@ class JclContentAssistTest extends AbstractContentAssistTest {
     @BeforeEach
     def void createModel() {
         helper = new SiriusContentAssistTestSupport(testModel)
-        var entityType = helper.getModel().getElementByName("demo::package1::package1_a::E1")
+        var entityType = helper.getModel().getElementByName("demo::package1::es::E1")
         currentElement = (entityType as EntityType).operations.findFirst[it|it.name.equals("op1")]
     }
 
-    @Test def void testImportCompletion() {
-        newBuilder.append('var demo::').assertProposal("package1")
+    @Test def void testStarting() {
+        newBuilder.assertProposal("this")
+        newBuilder.assertProposal("demo::package1")
+        newBuilder.assertProposal("demo::package1::es::E1")
+        newBuilder.append("E1").assertText("demo::package1::es::E1")
+        newBuilder.append("Boo<|>").assertNoProposalAtCursor("demo::types::Boolean")
+    }
+    
+    @Test def void testDeclarationRight() {
+        var left = '''var demo::package1::es::E1[] e1s = <|>'''
+        newBuilder.append(left).assertProposalAtCursor("this")
+        newBuilder.append(left).assertProposalAtCursor("demo::package1::es::E1")
+        newBuilder.append(left).assertNoProposalAtCursor("e1s")
+        left = '''var demo::package1::es::E1[] e1s = E1'''
+        newBuilder.assertText("demo::package1::es::E1")
     }
 
     /*

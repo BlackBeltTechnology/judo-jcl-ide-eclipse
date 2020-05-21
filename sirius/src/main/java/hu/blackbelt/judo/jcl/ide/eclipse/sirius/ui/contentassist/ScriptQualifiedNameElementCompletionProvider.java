@@ -38,21 +38,35 @@ public class ScriptQualifiedNameElementCompletionProvider extends AbstractPropos
 		if (xtextModel instanceof QualifiedName) {
 			// we are completing a qualified name segment
 			QualifiedName qName = (QualifiedName) xtextModel;
-			result.addAll(new NamespaceElementProposalCollector(Arrays.asList(Package.class, TransferObjectType.class)).getProposals(context, qName));
+			if (qName.eContainer() instanceof Declaration) {
+				createDeclarationQNamePartCompletion(result, (Declaration) qName.eContainer());
+			} else {
+				result.addAll(new NamespaceElementProposalCollector(Arrays.asList(Package.class, TransferObjectType.class)).getProposals(context, qName));
+			}
 		} else if (xtextModel instanceof Declaration) {
-			// we are at the beginning
 			Declaration declaration = (Declaration) xtextModel;
-			extracted(result, declaration);
+			createDeclarationQNamePartCompletion(result, declaration);
 		} else if (xtextModel instanceof CreateStatement) {
 			CreateStatement createStatement = (CreateStatement) xtextModel;
 			result.addAll(new NamespaceElementProposalCollector(Arrays.asList(Package.class, TransferObjectType.class)).getProposals(context, createStatement.getType()));
+		} else {
+			// we actually started a qualified name somewhere, where an expression is allowed		
+			result.addAll(new LocalVariablesProposalCollector(Proposal.MAX_PRIORITY).getProposals(context, xtextModel));
+			result.addAll(new NamespaceElementProposalCollector(Arrays.asList(Package.class, TransferObjectType.class)).getProposals(context, null));			
 		}
 		return result;
 	}
 
-	private void extracted(List<Proposal> result, Declaration declaration) {
-		result.addAll(new NamespaceElementProposalCollector().getProposals(context, declaration.getType()));
-		result.addAll(new PrimitiveProposalCollector().getProposals(context, xtextModel));
+	private void createDeclarationQNamePartCompletion(List<Proposal> result, Declaration declaration) {		
+		if (declaration.getName() == null) {
+			// left side
+			result.addAll(new NamespaceElementProposalCollector().getProposals(context, declaration.getType()));
+		} else {
+			// right side
+			result.addAll(new LocalVariablesProposalCollector(Proposal.MAX_PRIORITY).getProposals(context, xtextModel));
+			// only packages and TransferObjectTypes
+			result.addAll(new NamespaceElementProposalCollector(Arrays.asList(Package.class, TransferObjectType.class)).getProposals(context, null));
+		}
 	}
 
 }

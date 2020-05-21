@@ -3,27 +3,33 @@ package hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.jface.text.contentassist.ICompletionProposal;
 import org.eclipse.jface.viewers.StyledString;
-import org.eclipse.swt.graphics.TextStyle;
+import org.eclipse.swt.graphics.Image;
+import org.eclipse.xtext.Assignment;
 import org.eclipse.xtext.Keyword;
 import org.eclipse.xtext.RuleCall;
-import org.eclipse.xtext.ui.PluginImageHelper;
+import org.eclipse.xtext.ui.IImageHelper;
+import org.eclipse.xtext.ui.editor.contentassist.ConfigurableCompletionProposal;
 import org.eclipse.xtext.ui.editor.contentassist.ContentAssistContext;
-import org.eclipse.xtext.ui.editor.contentassist.ContentAssistContext.Builder;
 import org.eclipse.xtext.ui.editor.contentassist.ICompletionProposalAcceptor;
-import org.eclipse.xtext.ui.editor.contentassist.PrefixMatcher;
+import org.eclipse.xtext.ui.editor.contentassist.RepeatedContentAssistProcessor.ModeAware;
 
 import com.google.inject.Inject;
 
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider;
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.SiriusJqlDslCompletionProposalFactory;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider.Proposal;
 import hu.blackbelt.judo.meta.jcl.ui.contentassist.AbstractJclDslProposalProvider;
 
-public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider {
+public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
+		implements ModeAware, SiriusJqlDslCompletionProposalFactory {
 
+	/* After reset, the RepeatedContentAssistProcessor will trigger a mode switch, so we need to have template mode first. */
+	private boolean templateMode = true;
+	
 	private ScriptProposalProviderContext context;
-	private static final String IMAGE_LOCATION = "platform:/plugin/hu.blackbelt.judo.meta.esm.designer/%s";
+	
 	@Inject
-	PluginImageHelper imageHelper;
+	IImageHelper imageHelper;
 
 	private ScriptProposalProviderContext getContext(ContentAssistContext contentAssistContext) {
 		if (context == null) {
@@ -60,21 +66,39 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 
 	private void acceptProposals(AbstractProposalProvider<ScriptProposalProviderContext> provider,
 			ContentAssistContext context, ICompletionProposalAcceptor acceptor) {
-		ContentAssistContext newContext = context;
-		for (Proposal proposal : provider.getProposals()) {
-			if (proposal.getPrefixMatcher() != null) {
-				newContext = context.copy().setMatcher(proposal.getPrefixMatcher()).toContext();
-			}
-			ICompletionProposal completionProposal = createCompletionProposal(proposal.getText(),
-					new StyledString(proposal.getDisplayText()),
-					proposal.getImage() != null
-							? imageHelper.getImage(String.format(IMAGE_LOCATION, proposal.getImage()))
-							: null,
-					proposal.getPriority(), proposal.getPrefix() != null ? proposal.getPrefix() + newContext.getPrefix()
-							: newContext.getPrefix(),
-					newContext);
-			acceptor.accept(completionProposal);
+		if (!templateMode) {
+			AbstractProposalProvider.acceptProposals(this, provider, context, acceptor);
 		}
+	}
+
+	@Override
+	public ConfigurableCompletionProposal createCompletionProposal(String proposal, StyledString displayString, Image image, int priority, String prefix, ContentAssistContext context) {
+		return (ConfigurableCompletionProposal) super.createCompletionProposal(proposal, displayString, image, priority, prefix, context);
+	}
+	
+	@Override
+	public void reset() {
+		templateMode = true;
+	}
+
+	@Override
+	public void nextMode() {
+		templateMode = !templateMode;
+	}
+
+	@Override
+	public boolean isLastMode() {
+		return templateMode;
+	}
+
+	@Override
+	public String getNextCategory() {
+		return templateMode ? "Default proposals" : "Template proposals";
+	}
+
+	@Override
+	public IImageHelper getImageHelper() {
+		return imageHelper;
 	}
 
 }

@@ -114,7 +114,7 @@
 		  <unit id="hu.blackbelt.judo.meta.script.builder.jcl.feature.feature.group" version="1.0.1.20200429_155018_dfa0c0f_develop"/>
 	  </location>	  
       <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-          <repository location="https://nexus.judo.technology/repository/p2/judo-jql-ide-eclipse/1.1.0.20200508_152414_ca1f1aa_develop"/>
+          <repository location="https://nexus.judo.technology/repository/p2/judo-jql-ide-eclipse/1.1.0.20200521_170123_97436f1_develop"/>
           <unit id="hu.blackbelt.judo.jql.ide.eclipse.feature.feature.group" version="0.0.0"/>
       </location>	  
   </locations>

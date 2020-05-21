@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<templates>
+<template id="if" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.IfStatement" deleted="false" description="if statement" enabled="true" name="if">if (${condition}) {&#13;
+	${line_selection}${cursor}&#13;
+}</template>
+<template id="foreach" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Statement" deleted="false" description="foreach statement" enabled="true" name="foreach">for (${variable} in ${collection:word_selection(collection)}) {&#13;
+    ${cursor}&#13;
+}</template>
+</templates>
