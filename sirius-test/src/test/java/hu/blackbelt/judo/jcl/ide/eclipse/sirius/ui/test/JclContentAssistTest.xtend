@@ -33,7 +33,9 @@ class JclContentAssistTest extends AbstractContentAssistTest {
     val testModel = '''
         {
             "package types" : {
-                "type Boolean": { name: "Boolean" }
+                "type Boolean": { name: "Boolean" },
+                "type String": { name: "String" }
+                
             },
             "package package1": {
                 "package es": {
@@ -42,7 +44,8 @@ class JclContentAssistTest extends AbstractContentAssistTest {
                         "operation op1": { body: "" }
                     },
                     "entity E2" : {
-                        "member boolean2": { type: "boolean" }
+                        "member boolean2": { type: "Boolean" },
+                        "operation opE1": { body: "", type: "E1" }
                     }
                 }
             },
@@ -74,7 +77,26 @@ class JclContentAssistTest extends AbstractContentAssistTest {
         newBuilder.append(left).assertProposalAtCursor("demo::package1::es::E1")
         newBuilder.append(left).assertNoProposalAtCursor("e1s")
         left = '''var demo::package1::es::E1[] e1s = E1'''
-        newBuilder.assertText("demo::package1::es::E1")
+        newBuilder.append(left).assertText("demo::package1::es::E1")
+    }
+    
+    @Test def void testFunctionCall() {
+        var text = '''
+            var demo::package1::es::E2[] e2s_1 = demo::package1::es::E2!sort()
+            var demo::package1::es::E2[] e2s_2 = demo::package1::es::E2!sort(e | e2s_1!any().
+        '''
+        newBuilder.append(text).assertProposal("boolean2");
+        text = '''
+            var demo::package1::es::E1[] e1s = demo::package1::es::E2!sort()
+            var demo::package1::es::E1 e1 = e1s!any()
+            var demo::package1::es::E2[] e2s = e1.
+        '''
+        newBuilder.append(text).assertProposal("boolean1");
+        text = '''
+            var demo::package1::es::E1[] e1s = demo::package1::es::E2!sort()
+            var demo::package1::es::E1 e1 = e1s!sort(e | e.
+        '''
+        newBuilder.append(text).assertProposal("op1()");
     }
 
     /*

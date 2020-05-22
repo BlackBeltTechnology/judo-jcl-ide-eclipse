@@ -1,11 +1,8 @@
 package hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist;
 
-import static hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProviderContext.findParent;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Optional;
 
 import org.eclipse.emf.ecore.EObject;
 
@@ -35,7 +32,9 @@ public class LocalVariablesProposalCollector {
 			Collection<Variable> variables = partialScript.getContext().getVariables();
 			for (Variable variable : variables) {
 				// add variables except the currently declared one
+				if (!(model instanceof Declaration && variable.getName().equals(((Declaration)model).getName()))) {
 					result.add(new Proposal.Builder().withText(variable.getName()).withPriority(basePriority).build());
+				}
 			}
 		}
 		return result;

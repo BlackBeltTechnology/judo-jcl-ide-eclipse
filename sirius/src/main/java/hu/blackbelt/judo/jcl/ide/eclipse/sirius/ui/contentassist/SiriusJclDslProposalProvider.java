@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist;
 
+import static hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider.acceptProposals;
+
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.jface.text.contentassist.ICompletionProposal;
 import org.eclipse.jface.viewers.StyledString;
@@ -16,18 +18,24 @@ import org.eclipse.xtext.ui.editor.contentassist.RepeatedContentAssistProcessor.
 import com.google.inject.Inject;
 
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider;
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.FunctionNameProposalProvider;
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.FunctionParameterExpressionProposalProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.SiriusJqlDslCompletionProposalFactory;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider.Proposal;
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.ExpressionProposalProviderContext;
 import hu.blackbelt.judo.meta.jcl.ui.contentassist.AbstractJclDslProposalProvider;
 
 public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 		implements ModeAware, SiriusJqlDslCompletionProposalFactory {
 
-	/* After reset, the RepeatedContentAssistProcessor will trigger a mode switch, so we need to have template mode first. */
+	/*
+	 * After reset, the RepeatedContentAssistProcessor will trigger a mode switch,
+	 * so we need to have template mode first.
+	 */
 	private boolean templateMode = true;
-	
+
 	private ScriptProposalProviderContext context;
-	
+
 	@Inject
 	IImageHelper imageHelper;
 
@@ -61,8 +69,19 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 	public void completeKeyword(Keyword keyword, ContentAssistContext contentAssistContext,
 			ICompletionProposalAcceptor acceptor) {
 //		super.completeKeyword(keyword, contentAssistContext, acceptor);
-
 	}
+
+	@Override
+	public void completeFunction_Name(EObject model, Assignment assignment, ContentAssistContext context, ICompletionProposalAcceptor acceptor) {
+		acceptProposals(new ScriptFunctionNameProposalProvider(model, getContext(context)), context, acceptor);
+	}
+	
+	@Override
+	public void completeFunctionParameter_Expression(EObject model, Assignment assignment, ContentAssistContext context,
+			ICompletionProposalAcceptor acceptor) {
+		//acceptProposals(new FunctionParameterExpressionProposalProvider(model, getContext(context)), context, acceptor);
+	}
+
 
 	private void acceptProposals(AbstractProposalProvider<ScriptProposalProviderContext> provider,
 			ContentAssistContext context, ICompletionProposalAcceptor acceptor) {
@@ -72,10 +91,11 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 	}
 
 	@Override
-	public ConfigurableCompletionProposal createCompletionProposal(String proposal, StyledString displayString, Image image, int priority, String prefix, ContentAssistContext context) {
+	public ConfigurableCompletionProposal createCompletionProposal(String proposal, StyledString displayString, Image image, int priority, String prefix,
+			ContentAssistContext context) {
 		return (ConfigurableCompletionProposal) super.createCompletionProposal(proposal, displayString, image, priority, prefix, context);
 	}
-	
+
 	@Override
 	public void reset() {
 		templateMode = true;
