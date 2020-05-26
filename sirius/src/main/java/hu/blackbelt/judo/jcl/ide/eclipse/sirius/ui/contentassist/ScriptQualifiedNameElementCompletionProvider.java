@@ -17,6 +17,7 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
+import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildingContext;
 import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement;
 import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration;
 import hu.blackbelt.judo.meta.jcl.jcldsl.impl.CreateStatementImpl;

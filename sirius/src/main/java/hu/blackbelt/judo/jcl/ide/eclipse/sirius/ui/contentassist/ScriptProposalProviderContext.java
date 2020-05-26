@@ -6,9 +6,12 @@ import org.eclipse.xtext.ui.editor.contentassist.ContentAssistContext;
 import hu.blackbelt.judo.jcl.ide.eclipse.sirius.model.ScriptBuilderProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.ExpressionProposalProviderContext;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction;
 import hu.blackbelt.judo.meta.jcl.jcldsl.Statement;
+import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
+import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.PartialScript;
 
@@ -41,13 +44,21 @@ public class ScriptProposalProviderContext extends ExpressionProposalProviderCon
 		while (!(part instanceof JclAction) && !(part instanceof Statement) && part != null) {
 			part = part.eContainer();
 		}		
-		return scriptBuilderProvider.getScriptBuilder().createPartialScript(part, scriptBuilderProvider.getTypeName(), 
+		PartialScript partialScript = scriptBuilderProvider.getScriptBuilder().createPartialScript(part, scriptBuilderProvider.getTypeName(), 
 				currentOperation.getName());
+		return partialScript;
 	}
 	
 	public PartialScript<Operation> createScript(String jclString) {
 		return scriptBuilderProvider.getScriptBuilder().createPartialScript(jclString, scriptBuilderProvider.getTypeName(), 
 				currentOperation.getName());
+	}
+
+	public Expression createExpression(JqlExpression jqlExpression, PartialScript<Operation> partialScript) {
+		addLambdaVariablesToScope(jqlExpression, partialScript.getContext());
+		Expression result = super.createExpression(jqlExpression, partialScript.getContext());
+		popLambdaVariablesFromScope(partialScript.getContext());
+		return result;
 	}
 
 

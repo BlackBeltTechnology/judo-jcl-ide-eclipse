@@ -82,11 +82,11 @@
 
         <emf-genmodel-generator-version>1.0.0</emf-genmodel-generator-version>
         <judo-genmodel-generator-version>1.0.0</judo-genmodel-generator-version>
-		<judo-meta-jcl-version>1.0.1.20200522_130008_62e5fac_develop</judo-meta-jcl-version>
+		<judo-meta-jcl-version>1.0.1.20200526_155413_e5502e8_develop</judo-meta-jcl-version>
 		<judo-meta-jql-version>1.0.1.20200522_124420_d3e619e_develop</judo-meta-jql-version>
         <judo-meta-esm-version>1.1.0.20200522_122958_9811526_develop</judo-meta-esm-version>
-		<judo-meta-expression-version>1.0.1.20200522_130030_51961b8_develop</judo-meta-expression-version>
-		<judo-meta-script-version>1.0.1.20200522_131215_79ad680_develop</judo-meta-script-version>
+		<judo-meta-expression-version>1.0.1.20200526_155457_4f1feb3_develop</judo-meta-expression-version>
+		<judo-meta-script-version>1.0.1.20200526_164542_25fdd00_develop</judo-meta-script-version>
         <judo-meta-measure-version>1.0.0.20200319_171617_08a456f_develop</judo-meta-measure-version>
 
 
