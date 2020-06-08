@@ -18,8 +18,8 @@ public class ScriptBuilderProvider extends ExpressionBuilderProvider {
 
 	private JclScriptBuilder scriptBuilder;
 
-	public ScriptBuilderProvider(EObject currentEntity, boolean resolveDerived) {
-		super(currentEntity, EsmScriptExpressionModelAdapter.class, resolveDerived);
+	public ScriptBuilderProvider(EObject currentTransferObject, boolean resolveDerived) {
+		super(currentTransferObject, EsmScriptExpressionModelAdapter.class, resolveDerived);
 		if (scriptBuilder == null) {
 			scriptBuilder = new JclScriptBuilder(expressionBuilder, new EsmScriptModelAdapter(modelAdapter));
 		}
