@@ -20,7 +20,7 @@
 <template id="var" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Declaration" deleted="false" description="Declare variable" enabled="true" name="var">var ${TypeName} ${variableName}</template>
 <template id="varassign" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Declaration" deleted="false" description="Declare variable and assign it to a value" enabled="true" name="var with assign">var ${TypeName} ${variableName} = ${value}</template>
 <template id="varnew" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Declaration" deleted="false" description="Declare an object variable and assign a new instance" enabled="true" name="var with create instance">var ${TypeName} ${variableName} = new ${TypeName}()</template>
-<template id="varnewcollection" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Declaration" deleted="false" description="Declare a variable and assign a new instance" enabled="true" name="var with create collection">var ${TypeName}[] ${variableName} = new ${TypeName}[]{}</template>
+<template id="varnewcollection" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Declaration" deleted="false" description="Declare a collection variable and assign a new collection" enabled="true" name="var with create collection">var ${TypeName}[] ${variableName} = new ${TypeName}[]{}</template>
 <template id="while" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.WhileStatement" deleted="false" description="while statement" enabled="true" name="while">while (${condition}) {&#13;
     ${line_selection}${cursor}&#13;
 }</template>
