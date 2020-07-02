@@ -6,4 +6,22 @@
 <template id="foreach" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Statement" deleted="false" description="foreach statement" enabled="true" name="foreach">for (${variable} in ${collection:word_selection(collection)}) {&#13;
     ${cursor}&#13;
 }</template>
+<!-- The context for this is not recognized correctly.  
+<template id="dateconstant" autoinsert="true" context="hu.blackbelt.judo.meta.jql.JqlDsl.TemporalLiteral" deleted="false" description="Date constant literal" enabled="true" name="date literal">`${d:date('yyyy-MM-dd')}`</template>
+<template id="timestampconstant" autoinsert="true" context="hu.blackbelt.judo.meta.jql.JqlDsl.TemporalLiteral" deleted="false" description="Timestamp constant literal" enabled="true" name="timestamp literal">`${d:date('yyyy-MM-dd')}T${d2:date('HH:mm:ssXX')}`</template>
+ -->
+<template id="delete" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.DeleteStatement" deleted="false" description="Delete instance" enabled="true" name="delete">delete ${reference}</template>
+<template id="blockwithlabel" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Block" deleted="false" description="Block with a label" enabled="true" name="labeled block">{ "${title}" |&#13;
+    ${cursor}&#13;
+}</template>
+<template id="new" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.CreateStatement" deleted="false" description="Create new instance" enabled="true" name="new">new ${type:word_selection(TypeName)}(${cursor})&#13;
+</template>
+<template id="unset" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.UnsetStatement" deleted="false" description="Unset reference" enabled="true" name="unset">unset ${reference}</template>
+<template id="var" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Declaration" deleted="false" description="Declare variable" enabled="true" name="var">var ${TypeName} ${variableName}</template>
+<template id="varassign" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Declaration" deleted="false" description="Declare variable and assign it to a value" enabled="true" name="var with assign">var ${TypeName} ${variableName} = ${value}</template>
+<template id="varnew" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Declaration" deleted="false" description="Declare an object variable and assign a new instance" enabled="true" name="var with create instance">var ${TypeName} ${variableName} = new ${TypeName}()</template>
+<template id="varnewcollection" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Declaration" deleted="false" description="Declare a variable and assign a new instance" enabled="true" name="var with create collection">var ${TypeName}[] ${variableName} = new ${TypeName}[]{}</template>
+<template id="while" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.WhileStatement" deleted="false" description="while statement" enabled="true" name="while">while (${condition}) {&#13;
+    ${line_selection}${cursor}&#13;
+}</template>
 </templates>
