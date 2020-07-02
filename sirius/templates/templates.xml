@@ -11,9 +11,11 @@
 <template id="timestampconstant" autoinsert="true" context="hu.blackbelt.judo.meta.jql.JqlDsl.TemporalLiteral" deleted="false" description="Timestamp constant literal" enabled="true" name="timestamp literal">`${d:date('yyyy-MM-dd')}T${d2:date('HH:mm:ssXX')}`</template>
  -->
 <template id="delete" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.DeleteStatement" deleted="false" description="Delete instance" enabled="true" name="delete">delete ${reference}</template>
+<!-- not very practical
 <template id="blockwithlabel" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.Block" deleted="false" description="Block with a label" enabled="true" name="labeled block">{ "${title}" |&#13;
     ${cursor}&#13;
 }</template>
+ -->
 <template id="new" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.CreateStatement" deleted="false" description="Create new instance" enabled="true" name="new">new ${type:word_selection(TypeName)}(${cursor})&#13;
 </template>
 <template id="unset" autoinsert="true" context="hu.blackbelt.judo.meta.jcl.JclDsl.UnsetStatement" deleted="false" description="Unset reference" enabled="true" name="unset">unset ${reference}</template>
