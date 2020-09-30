@@ -59,7 +59,7 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
 			.withOperations(OperationBuilder.create().withName("op1").withBody("")).build();
     	EntityType e2 = EntityTypeBuilder.create().withName("E2")
     			.withAttributes(DataMemberBuilder.create().withName("boolean2").withDataType(booleanType).build()).build();
-    	EntityType e1Child = EntityTypeBuilder.create().withName("E1Child")
+    	EntityType e1Child = EntityTypeBuilder.create().withName("Child")
     			.withGeneralizations(GeneralizationBuilder.create().withTarget(e1)).build();    	
     	Package package1 = PackageBuilder.create().withName("package1").withElements(
     			PackageBuilder.create().withName("es").withElements(e1, e2, e1Child).build()).build();
