@@ -35,9 +35,13 @@ import hu.blackbelt.judo.meta.esm.namespace.util.builder.PackageBuilder;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.StaticData;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.GeneralizationBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.StaticDataBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import hu.blackbelt.judo.meta.esm.type.BooleanType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.BooleanTypeBuilder;
@@ -59,10 +63,17 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
 			.withOperations(OperationBuilder.create().withName("op1").withBody("")).build();
     	EntityType e2 = EntityTypeBuilder.create().withName("E2")
     			.withAttributes(DataMemberBuilder.create().withName("boolean2").withDataType(booleanType).build()).build();
+    	TransferObjectType uto1 = TransferObjectTypeBuilder.create()
+    			.withName("Uto1")
+    			.withAttributes(
+    					DataMemberBuilder.create()
+    					.withName("e1b1")
+    					.withGetterExpression("demo::package1::es::E1!any().boolean1")
+    					.withDataType(booleanType).build()).build();
     	EntityType e1Child = EntityTypeBuilder.create().withName("Child")
     			.withGeneralizations(GeneralizationBuilder.create().withTarget(e1)).build();    	
     	Package package1 = PackageBuilder.create().withName("package1").withElements(
-    			PackageBuilder.create().withName("es").withElements(e1, e2, e1Child).build()).build();
+    			PackageBuilder.create().withName("es").withElements(e1, e2, e1Child, uto1).build()).build();
     	Package package2 = PackageBuilder.create().withName("package2").build();
     	Model model = ModelBuilder.create().withName("demo").withElements(types, package1, package2).build();
     	return model;
