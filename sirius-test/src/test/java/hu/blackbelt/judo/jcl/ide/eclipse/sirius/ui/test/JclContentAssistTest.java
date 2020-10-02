@@ -27,6 +27,8 @@ import com.google.inject.Provider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.model.ResourceHelper;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.testsupport.SiriusContentAssistTestSupport;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.testsupport.SiriusContentAssistTestSupport.InteractiveDialog;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
@@ -70,9 +72,11 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
     					.withName("e1b1")
     					.withGetterExpression("demo::package1::es::E1!any().boolean1")
     					.withDataType(booleanType).build()).build();
+    	ActorType actor = ActorTypeBuilder.create().withName("Actor").build();
     	EntityType e1Child = EntityTypeBuilder.create().withName("Child")
     			.withGeneralizations(GeneralizationBuilder.create().withTarget(e1)).build();    	
     	Package package1 = PackageBuilder.create().withName("package1").withElements(
+    			actor,
     			PackageBuilder.create().withName("es").withElements(e1, e2, e1Child, uto1).build()).build();
     	Package package2 = PackageBuilder.create().withName("package2").build();
     	Model model = ModelBuilder.create().withName("demo").withElements(types, package1, package2).build();
