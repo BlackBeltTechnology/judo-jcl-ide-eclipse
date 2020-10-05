@@ -84,7 +84,7 @@
         <judo-jql-ide-eclipse-version>1.1.0.20200925_091405_3dbc08d_develop</judo-jql-ide-eclipse-version>
         <judo-meta-esm-version>1.1.0.20200928_100253_f7f98aa_develop</judo-meta-esm-version>
         <judo-meta-expression-version>1.0.1.20200930_094517_0e9cce3_develop</judo-meta-expression-version>
-        <judo-meta-script-version>1.0.1.20200930_100353_e341509_develop</judo-meta-script-version>
+        <judo-meta-script-version>1.0.1-SNAPSHOT</judo-meta-script-version>
         <judo-meta-measure-version>1.0.0.20200925_083946_a6b9159_develop</judo-meta-measure-version>
 
 

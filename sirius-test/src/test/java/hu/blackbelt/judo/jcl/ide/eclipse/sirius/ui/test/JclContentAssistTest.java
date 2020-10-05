@@ -72,7 +72,7 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
     					.withName("e1b1")
     					.withGetterExpression("demo::package1::es::E1!any().boolean1")
     					.withDataType(booleanType).build()).build();
-    	ActorType actor = ActorTypeBuilder.create().withName("Actor").build();
+    	ActorType actor = ActorTypeBuilder.create().withName("Actor").withPrincipal(e1).build();
     	EntityType e1Child = EntityTypeBuilder.create().withName("Child")
     			.withGeneralizations(GeneralizationBuilder.create().withTarget(e1)).build();    	
     	Package package1 = PackageBuilder.create().withName("package1").withElements(
