@@ -27,9 +27,27 @@ import com.google.inject.Provider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.model.ResourceHelper;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.testsupport.SiriusContentAssistTestSupport;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.testsupport.SiriusContentAssistTestSupport.InteractiveDialog;
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
+import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamedElement;
+import hu.blackbelt.judo.meta.esm.namespace.Package;
+import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
+import hu.blackbelt.judo.meta.esm.namespace.util.builder.PackageBuilder;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.StaticData;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.GeneralizationBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.StaticDataBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
+import hu.blackbelt.judo.meta.esm.type.BooleanType;
+import hu.blackbelt.judo.meta.esm.type.StringType;
+import hu.blackbelt.judo.meta.esm.type.util.builder.BooleanTypeBuilder;
+import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 
 @ExtendWith(InjectionExtension.class)
 @InjectWith(JclSiriusUiInjectorProvider.class)
@@ -37,32 +55,37 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
 
     private SiriusContentAssistTestSupport helper;
     
-    private String testModel = ""
-    		+ "        {\n" + 
-    		"            'package types' : {\n" + 
-    		"                'type Boolean': { name: 'Boolean' },\n" + 
-    		"                'type String': { name: 'String' }\n" + 
-    		"                \n" + 
-    		"            },\n" + 
-    		"            'package package1': {\n" + 
-    		"                'package es': {\n" + 
-    		"                    'entity E1': {\n" + 
-    		"                        'member boolean1': { type: 'Boolean' },\n" + 
-    		"                        'operation op1': { body: '' }\n" + 
-    		"                    },\n" + 
-    		"                    'entity E2' : {\n" + 
-    		"                        'member boolean2': { type: 'Boolean' },\n" + 
-    		"                        'operation opE1': { body: '', type: 'E1' }\n" + 
-    		"                    }\n" + 
-    		"                }\n" + 
-    		"            },\n" + 
-    		"            'package package2': {\n" + 
-    		"            }\n" + 
-    		"        }";
+    private Model testModel() { 
+    	BooleanType booleanType = BooleanTypeBuilder.create().withName("Boolean").build();
+    	StringType stringType = StringTypeBuilder.create().withName("String").build();
+    	Package types = PackageBuilder.create().withName("types")
+    			.withElements(booleanType, stringType).build();
+    	EntityType e1 = EntityTypeBuilder.create().withName("E1")
+			.withAttributes(DataMemberBuilder.create().withName("boolean1").withDataType(booleanType).build())
+			.withOperations(OperationBuilder.create().withName("op1").withBody("")).build();
+    	EntityType e2 = EntityTypeBuilder.create().withName("E2")
+    			.withAttributes(DataMemberBuilder.create().withName("boolean2").withDataType(booleanType).build()).build();
+    	TransferObjectType uto1 = TransferObjectTypeBuilder.create()
+    			.withName("Uto1")
+    			.withAttributes(
+    					DataMemberBuilder.create()
+    					.withName("e1b1")
+    					.withGetterExpression("demo::package1::es::E1!any().boolean1")
+    					.withDataType(booleanType).build()).build();
+    	ActorType actor = ActorTypeBuilder.create().withName("Actor").withPrincipal(e1).build();
+    	EntityType e1Child = EntityTypeBuilder.create().withName("Child")
+    			.withGeneralizations(GeneralizationBuilder.create().withTarget(e1)).build();    	
+    	Package package1 = PackageBuilder.create().withName("package1").withElements(
+    			actor,
+    			PackageBuilder.create().withName("es").withElements(e1, e2, e1Child, uto1).build()).build();
+    	Package package2 = PackageBuilder.create().withName("package2").build();
+    	Model model = ModelBuilder.create().withName("demo").withElements(types, package1, package2).build();
+    	return model;
+    }
     
     @BeforeEach
     public void createModel() throws IOException, URISyntaxException {
-    	helper = new SiriusContentAssistTestSupport(testModel);
+    	helper = new SiriusContentAssistTestSupport(testModel());
         NamedElement entityType = helper.getModel().getElementByName("demo::package1::es::E1");
         currentElement = ((EntityType)entityType).getOperations().stream().filter(it -> it.getName().equals("op1")).findFirst().get();
     }
