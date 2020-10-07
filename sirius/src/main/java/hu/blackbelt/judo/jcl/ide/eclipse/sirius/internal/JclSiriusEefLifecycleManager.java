@@ -38,6 +38,7 @@ import hu.blackbelt.judo.jcl.ide.eclipse.sirius.runtime.eef.ui.JclSiriusWidget;
 
 public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleManager {
 
+	private static final int LINECOUNT = 10;
 	private static final String SET_VALUE = "setBody";
 	private final Logger log = Logger.getLogger(JclSiriusEefLifecycleManager.class.getName());
 	private Injector injector;
@@ -72,7 +73,7 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 	protected void createMainControl(Composite parent, IEEFFormContainer formContainer) {
 		widget = new JclSiriusWidget(currentOperation, parent, injector);
 		GridData layoutData = new GridData(SWT.FILL, SWT.FILL, true, true);
-		layoutData.heightHint = widget.getTextWidget().getLineHeight() * 20;
+		layoutData.heightHint = widget.getTextWidget().getLineHeight() * LINECOUNT;
 		widget.getControl().setLayoutData(layoutData);
 		controller = new JclSiriusController(description, variableManager, interpreter, editingContextAdapter);
 	}
@@ -127,7 +128,7 @@ public class JclSiriusEefLifecycleManager extends AbstractEEFWidgetLifecycleMana
 
 	@Override
 	protected void setEnabled(boolean isEnabled) {
-		widget.getControl().setEnabled(isEnabled);
+		widget.setEnabled(isEnabled);
 	}
 
 	@Override

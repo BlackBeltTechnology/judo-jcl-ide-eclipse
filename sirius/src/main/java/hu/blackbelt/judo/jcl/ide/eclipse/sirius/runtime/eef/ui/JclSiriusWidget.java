@@ -1,13 +1,10 @@
 package hu.blackbelt.judo.jcl.ide.eclipse.sirius.runtime.eef.ui;
 
-import org.eclipse.eef.core.api.EditingContextAdapter;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.jface.resource.JFaceResources;
 import org.eclipse.jface.text.IDocumentExtension4;
 import org.eclipse.jface.text.source.LineNumberRulerColumn;
-import org.eclipse.swt.SWT;
 import org.eclipse.swt.custom.StyledText;
-import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
 import org.eclipse.xtext.ui.editor.XtextSourceViewer;
@@ -16,16 +13,8 @@ import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditorFactory;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditorModelAccess;
 import org.eclipse.xtext.ui.editor.model.XtextDocument;
 
-import com.google.inject.Binder;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
-import com.google.inject.Module;
-
-import hu.blackbelt.judo.jcl.ide.eclipse.sirius.model.ScriptBuilderProvider;
-import hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist.SiriusJclDslProposalProvider;
-import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.operation.impl.OperationImpl;
-import hu.blackbelt.judo.meta.jcl.ui.contentassist.JclDslProposalProvider;
 
 public class JclSiriusWidget {
 
@@ -33,7 +22,6 @@ public class JclSiriusWidget {
 	private EmbeddedEditorFactory embeddedEditorFactory;
 
 	private Injector injector;
-	private int lineCount = 20;
 
 	private EmbeddedEditor editor;
 	private EmbeddedEditorModelAccess editorAccess;
@@ -84,6 +72,7 @@ public class JclSiriusWidget {
 			StyledText textWidget = sourceViewer.getTextWidget();
 			textWidget.setFont(JFaceResources.getTextFont());
 			editorAccess = editor.createPartialEditor(true);
+			editor.getViewer().setEditable(false);
 		}
 	}
 
@@ -106,6 +95,10 @@ public class JclSiriusWidget {
 
 	public void dispose() {		
 		getTextWidget().dispose();
+	}
+
+	public void setEnabled(boolean isEnabled) {
+		getControl().setEnabled(isEnabled);
 	}
 
 }

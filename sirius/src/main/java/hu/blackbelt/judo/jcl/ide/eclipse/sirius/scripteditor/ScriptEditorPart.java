@@ -1,0 +1,114 @@
+package hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor;
+
+import org.eclipse.core.runtime.IProgressMonitor;
+import org.eclipse.emf.transaction.RecordingCommand;
+import org.eclipse.emf.transaction.TransactionalEditingDomain;
+import org.eclipse.emf.transaction.util.TransactionUtil;
+import org.eclipse.jface.resource.JFaceResources;
+import org.eclipse.jface.text.ITextListener;
+import org.eclipse.jface.text.TextEvent;
+import org.eclipse.jface.text.source.LineNumberRulerColumn;
+import org.eclipse.swt.custom.StyledText;
+import org.eclipse.swt.widgets.Composite;
+import org.eclipse.ui.IEditorInput;
+import org.eclipse.ui.IEditorSite;
+import org.eclipse.ui.PartInitException;
+import org.eclipse.ui.part.EditorPart;
+import org.eclipse.xtext.ui.editor.XtextSourceViewer;
+import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditor;
+import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditorFactory;
+import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditorModelAccess;
+
+import com.google.inject.Injector;
+
+import hu.blackbelt.judo.jcl.ide.eclipse.sirius.JclSiriusLanguageInjector;
+import hu.blackbelt.judo.jcl.ide.eclipse.sirius.runtime.eef.ui.JclSiriusEditedResourceProvider;
+import hu.blackbelt.judo.meta.esm.operation.Operation;
+
+public class ScriptEditorPart extends EditorPart {
+
+	private Composite parent;
+	
+	private EmbeddedEditor editor;
+	private EmbeddedEditorModelAccess editorAccess;
+	private JclSiriusEditedResourceProvider editedResourceProvider;
+	private Operation currentOperation;
+
+	@Override
+	public void doSave(IProgressMonitor monitor) {
+		TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);
+		domain.getCommandStack().execute(new RecordingCommand(domain) {
+			@Override
+			protected void doExecute() {
+				currentOperation.setBody(getText());
+				firePropertyChange(PROP_DIRTY);
+			}
+		});
+	}
+
+	@Override
+	public void doSaveAs() {
+		// TODO Auto-generated method stub
+	}
+
+	@Override
+	public void init(IEditorSite site, IEditorInput input) throws PartInitException {
+		setSite(site);
+		setInput(input);
+	}
+
+	@Override
+	public boolean isDirty() {
+		return !currentOperation.getBody().equals(getText());
+	}
+
+	@Override
+	public boolean isSaveAsAllowed() {
+		return isDirty();
+	}
+
+	@Override
+	public void createPartControl(Composite parent) {
+		this.parent = parent;
+		this.currentOperation = getEditorInput().getOperation();
+		Injector injector = new JclSiriusLanguageInjector().getInjector();
+		EmbeddedEditorFactory factory = injector.getInstance(EmbeddedEditorFactory.class);
+		editedResourceProvider = new JclSiriusEditedResourceProvider(currentOperation, injector);
+		editor = factory.newEditor(this.editedResourceProvider).showErrorAndWarningAnnotations().withParent(parent);
+		XtextSourceViewer sourceViewer = editor.getViewer();
+		sourceViewer.addVerticalRulerColumn(new LineNumberRulerColumn());
+		StyledText textWidget = sourceViewer.getTextWidget();
+		textWidget.setFont(JFaceResources.getTextFont());
+		editorAccess = editor.createPartialEditor();
+		editorAccess.updateModel(currentOperation.getBody());
+		editor.getViewer().setSelectedRange(0, 0);
+		setPartName(currentOperation.getFQName());		
+		editor.getViewer().addTextListener(new ITextListener() {
+			@Override
+			public void textChanged(TextEvent event) {
+				ScriptEditorPart.this.firePropertyChange(PROP_DIRTY);
+			}
+		});
+		setTitleImage(getEditorInput().getImageDescriptor().createImage());
+
+	}
+
+	@Override
+	public void setFocus() {
+	}
+
+	public String getText() {
+		StyledText textWidget = getTextWidget();
+		return textWidget != null ? textWidget.getText() : null;
+	}
+
+	public StyledText getTextWidget() {
+		return editor != null ? editor.getViewer().getTextWidget() : null;
+	}
+
+	@Override
+	public ScriptEditorInput getEditorInput() {
+		return (ScriptEditorInput) super.getEditorInput();
+	}
+	
+}
