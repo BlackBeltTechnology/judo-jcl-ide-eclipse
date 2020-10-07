@@ -59,8 +59,8 @@
     <extension
           point="org.eclipse.sirius.externalJavaAction">
        <javaActions
-             actionClass="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditor"
-             id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditor">
+             actionClass="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction"
+             id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorAction">
        </javaActions>
     </extension>
   <extension

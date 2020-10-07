@@ -12,7 +12,7 @@ import org.eclipse.ui.PlatformUI;
 
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 
-public class ScriptEditor implements IExternalJavaAction {
+public class ScriptEditorAction implements IExternalJavaAction {
 
 	@Override
 	public void execute(Collection<? extends EObject> selections, Map<String, Object> parameters) {
