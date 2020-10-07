@@ -56,5 +56,20 @@
             </additionalNamespaceURI>    
       </constraintsBinding>
    </extension>
-
+    <extension
+          point="org.eclipse.sirius.externalJavaAction">
+       <javaActions
+             actionClass="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditor"
+             id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditor">
+       </javaActions>
+    </extension>
+  <extension
+         point="org.eclipse.ui.editors">    
+       <editor
+      name="Script Editor"
+      extensions="jcl"
+      class="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorPart"
+      id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorPart">
+   </editor>
+   </extension>
 </plugin>
