@@ -1,11 +1,14 @@
 package hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor;
 
+import java.net.URL;
+
+import org.eclipse.core.runtime.Platform;
 import org.eclipse.jface.resource.ImageDescriptor;
 import org.eclipse.ui.IEditorInput;
 import org.eclipse.ui.IPersistableElement;
+import org.osgi.framework.Bundle;
 
 import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.preview.EclipseUtil;
 
 public class ScriptEditorInput implements IEditorInput {
 
@@ -28,7 +31,13 @@ public class ScriptEditorInput implements IEditorInput {
 
 	@Override
 	public ImageDescriptor getImageDescriptor() {
-		return EclipseUtil.createImageDescriptor("icons/action.png", "hu.blackbelt.judo.meta.esm.designer");
+		Bundle bundle = Platform.getBundle("hu.blackbelt.judo.meta.esm.designer");
+		URL url = bundle.getEntry("icons/action.png");
+		if (url != null) {
+			return ImageDescriptor.createFromURL(url);
+		} else {
+			return ImageDescriptor.getMissingImageDescriptor();
+		}
 	}
 
 	@Override
