@@ -1,9 +1,6 @@
 package hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist;
 
-import static hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider.acceptProposals;
-
 import org.eclipse.emf.ecore.EObject;
-import org.eclipse.jface.text.contentassist.ICompletionProposal;
 import org.eclipse.jface.viewers.StyledString;
 import org.eclipse.swt.graphics.Image;
 import org.eclipse.xtext.Assignment;
@@ -18,11 +15,9 @@ import org.eclipse.xtext.ui.editor.contentassist.RepeatedContentAssistProcessor.
 import com.google.inject.Inject;
 
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider;
-import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.FunctionNameProposalProvider;
-import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.FunctionParameterExpressionProposalProvider;
-import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.SiriusJqlDslCompletionProposalFactory;
-import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider.Proposal;
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.EnumValueProposalProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.ExpressionProposalProviderContext;
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.SiriusJqlDslCompletionProposalFactory;
 import hu.blackbelt.judo.meta.jcl.ui.contentassist.AbstractJclDslProposalProvider;
 
 public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
@@ -39,7 +34,7 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 	@Inject
 	IImageHelper imageHelper;
 
-	private ScriptProposalProviderContext getContext(ContentAssistContext contentAssistContext) {
+	private ScriptProposalProviderContext getProposalProviderContext(ContentAssistContext contentAssistContext) {
 		if (context == null) {
 			context = new ScriptProposalProviderContext(contentAssistContext);
 		}
@@ -49,47 +44,45 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 	@Override
 	public void complete_QualifiedNameElement(EObject model, RuleCall ruleCall, ContentAssistContext context,
 			ICompletionProposalAcceptor acceptor) {
-		acceptProposals(new ScriptQualifiedNameElementCompletionProvider(model, getContext(context)), context,
+		acceptProposals(new ScriptQualifiedNameElementCompletionProvider(model, getProposalProviderContext(context)), context,
 				acceptor);
 	}
 
 	@Override
 	public void complete_ExtendedCall(EObject model, RuleCall ruleCall, ContentAssistContext context,
 			ICompletionProposalAcceptor acceptor) {
-		acceptProposals(new ExtendedCallProposalProvider(model, getContext(context)), context, acceptor);
+		acceptProposals(new ExtendedCallProposalProvider(model, getProposalProviderContext(context)), context, acceptor);
 	}
 
 	@Override
 	public void complete_FeatureHeadName(EObject model, RuleCall ruleCall, ContentAssistContext context,
 			ICompletionProposalAcceptor acceptor) {
-		acceptProposals(new FeatureHeadNameProposalProvider(model, getContext(context)), context, acceptor);
+		acceptProposals(new FeatureHeadNameProposalProvider(model, getProposalProviderContext(context)), context, acceptor);
 	}
 
 	@Override
 	public void completeKeyword(Keyword keyword, ContentAssistContext contentAssistContext,
 			ICompletionProposalAcceptor acceptor) {
-//		super.completeKeyword(keyword, contentAssistContext, acceptor);
+		// We don't complete keywords
 	}
 
 	@Override
 	public void completeFunction_Name(EObject model, Assignment assignment, ContentAssistContext context, ICompletionProposalAcceptor acceptor) {
-		acceptProposals(new ScriptFunctionNameProposalProvider(model, getContext(context)), context, acceptor);
+		acceptProposals(new ScriptFunctionNameProposalProvider(model, getProposalProviderContext(context)), context, acceptor);
 	}
 	
 	@Override
-	public void completeFunctionParameter_Expression(EObject model, Assignment assignment, ContentAssistContext context,
-			ICompletionProposalAcceptor acceptor) {
-		//acceptProposals(new FunctionParameterExpressionProposalProvider(model, getContext(context)), context, acceptor);
+	public void complete_EnumValue(EObject model, RuleCall ruleCall, ContentAssistContext context, ICompletionProposalAcceptor acceptor) {
+		acceptProposals(new EnumValueProposalProvider(model, getProposalProviderContext(context)), context, acceptor);
 	}
 
-
-	private void acceptProposals(AbstractProposalProvider<ScriptProposalProviderContext> provider,
+	private void acceptProposals(AbstractProposalProvider<? extends ExpressionProposalProviderContext> provider,
 			ContentAssistContext context, ICompletionProposalAcceptor acceptor) {
 		if (!templateMode) {
 			AbstractProposalProvider.acceptProposals(this, provider, context, acceptor);
 		}
 	}
-
+	
 	@Override
 	public ConfigurableCompletionProposal createCompletionProposal(String proposal, StyledString displayString, Image image, int priority, String prefix,
 			ContentAssistContext context) {

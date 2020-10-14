@@ -45,8 +45,11 @@ import hu.blackbelt.judo.meta.esm.structure.util.builder.GeneralizationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.StaticDataBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import hu.blackbelt.judo.meta.esm.type.BooleanType;
+import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.BooleanTypeBuilder;
+import hu.blackbelt.judo.meta.esm.type.util.builder.EnumerationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.type.util.builder.EnumerationTypeBuilder;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 
 @ExtendWith(InjectionExtension.class)
@@ -58,13 +61,19 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
     private Model testModel() { 
     	BooleanType booleanType = BooleanTypeBuilder.create().withName("Boolean").build();
     	StringType stringType = StringTypeBuilder.create().withName("String").build();
+    	EnumerationType countryType = EnumerationTypeBuilder.create()
+        		.withName("Country")
+        		.withMembers(EnumerationMemberBuilder.create().withName("HU").withOrdinal(1).build(),
+        				EnumerationMemberBuilder.create().withName("RO").withOrdinal(3).build())
+        		.build();
     	Package types = PackageBuilder.create().withName("types")
-    			.withElements(booleanType, stringType).build();
+    			.withElements(booleanType, stringType, countryType).build();
     	EntityType e1 = EntityTypeBuilder.create().withName("E1")
 			.withAttributes(DataMemberBuilder.create().withName("boolean1").withDataType(booleanType).build())
 			.withOperations(OperationBuilder.create().withName("op1").withBody("")).build();
     	EntityType e2 = EntityTypeBuilder.create().withName("E2")
-    			.withAttributes(DataMemberBuilder.create().withName("boolean2").withDataType(booleanType).build()).build();
+    			.withAttributes(DataMemberBuilder.create().withName("boolean2").withDataType(booleanType).build(),
+    					DataMemberBuilder.create().withName("string2").withDataType(stringType).build()).build();
     	TransferObjectType uto1 = TransferObjectTypeBuilder.create()
     			.withName("Uto1")
     			.withAttributes(

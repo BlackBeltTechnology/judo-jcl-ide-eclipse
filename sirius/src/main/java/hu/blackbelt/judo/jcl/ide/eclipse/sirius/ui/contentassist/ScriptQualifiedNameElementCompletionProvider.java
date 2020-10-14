@@ -9,13 +9,18 @@ import org.eclipse.emf.ecore.EObject;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.NamespaceElementProposalCollector;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement;
 import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
 
 public class ScriptQualifiedNameElementCompletionProvider extends AbstractProposalProvider<ScriptProposalProviderContext> {
+
+	
+	private static final List<Class<? extends NamespaceElement>> DEFAULT_NAMESPACE_ELEMENTS = Arrays.asList(Package.class, TransferObjectType.class, ActorType.class, EnumerationType.class);
 
 	public ScriptQualifiedNameElementCompletionProvider(EObject model, ScriptProposalProviderContext context) {
 		super(model, context);
@@ -31,7 +36,7 @@ public class ScriptQualifiedNameElementCompletionProvider extends AbstractPropos
 			if (qName.eContainer() instanceof Declaration) {
 				createDeclarationQNamePartCompletion(result, (Declaration) qName.eContainer());
 			} else {
-				result.addAll(new ScriptNamespaceElementProposalCollector(Arrays.asList(Package.class, TransferObjectType.class, ActorType.class)).getProposals(context, qName));
+				result.addAll(new ScriptNamespaceElementProposalCollector(DEFAULT_NAMESPACE_ELEMENTS).getProposals(context, qName));
 			}
 		} else if (xtextModel instanceof Declaration) {
 			Declaration declaration = (Declaration) xtextModel;
@@ -42,7 +47,7 @@ public class ScriptQualifiedNameElementCompletionProvider extends AbstractPropos
 		} else {
 			// we actually started a qualified name somewhere, where an expression is allowed		
 			result.addAll(new LocalVariablesProposalCollector(Proposal.MAX_PRIORITY).getProposals(context, xtextModel));
-			result.addAll(new ScriptNamespaceElementProposalCollector(Arrays.asList(Package.class, TransferObjectType.class, ActorType.class)).getProposals(context, null));			
+			result.addAll(new ScriptNamespaceElementProposalCollector(DEFAULT_NAMESPACE_ELEMENTS).getProposals(context, null));			
 		}
 		return result;
 	}
@@ -54,7 +59,7 @@ public class ScriptQualifiedNameElementCompletionProvider extends AbstractPropos
 		} else {
 			// right side
 			result.addAll(new LocalVariablesProposalCollector(Proposal.MAX_PRIORITY).getProposals(context, xtextModel));
-			NamespaceElementProposalCollector proposalCollector = new ScriptNamespaceElementProposalCollector(Arrays.asList(Package.class, TransferObjectType.class, ActorType.class));
+			NamespaceElementProposalCollector proposalCollector = new ScriptNamespaceElementProposalCollector(DEFAULT_NAMESPACE_ELEMENTS);
 			result.addAll(proposalCollector.getProposals(context, null));
 		}
 	}
