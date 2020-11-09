@@ -81,8 +81,8 @@ public class JclSiriusWidget {
 	}
 
 	public String getText() {
-		StyledText textWidget = getTextWidget();
-		return textWidget != null ? textWidget.getText() : null;
+		XtextDocument document = getDocument();
+		return document == null ? null : document.get();
 	}
 
 	public StyledText getTextWidget() {
