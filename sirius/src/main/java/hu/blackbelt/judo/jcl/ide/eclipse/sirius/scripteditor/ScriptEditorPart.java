@@ -1,7 +1,12 @@
 package hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor;
 
 import org.eclipse.core.runtime.IProgressMonitor;
+import org.eclipse.emf.common.command.Command;
+import org.eclipse.emf.transaction.NotificationFilter;
 import org.eclipse.emf.transaction.RecordingCommand;
+import org.eclipse.emf.transaction.ResourceSetChangeEvent;
+import org.eclipse.emf.transaction.ResourceSetListener;
+import org.eclipse.emf.transaction.RollbackException;
 import org.eclipse.emf.transaction.TransactionalEditingDomain;
 import org.eclipse.emf.transaction.util.TransactionUtil;
 import org.eclipse.jface.resource.JFaceResources;
@@ -25,7 +30,7 @@ import hu.blackbelt.judo.jcl.ide.eclipse.sirius.JclSiriusLanguageInjector;
 import hu.blackbelt.judo.jcl.ide.eclipse.sirius.runtime.eef.ui.JclSiriusEditedResourceProvider;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 
-public class ScriptEditorPart extends EditorPart {
+public class ScriptEditorPart extends EditorPart implements ResourceSetListener {
 
 	private Composite parent;
 	
@@ -90,7 +95,8 @@ public class ScriptEditorPart extends EditorPart {
 			}
 		});
 		setTitleImage(getEditorInput().getImageDescriptor().createImage());
-
+		TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);
+		domain.addResourceSetListener(this);
 	}
 
 	@Override
@@ -110,5 +116,45 @@ public class ScriptEditorPart extends EditorPart {
 	public ScriptEditorInput getEditorInput() {
 		return (ScriptEditorInput) super.getEditorInput();
 	}
+
+	@Override
+	public NotificationFilter getFilter() {
+		return null;
+	}
+
+	@Override
+	public boolean isAggregatePrecommitListener() {
+		return false;
+	}
+
+	@Override
+	public boolean isPostcommitOnly() {
+		return false;
+	}
+
+	@Override
+	public boolean isPrecommitOnly() {
+		return false;
+	}
+
+	@Override
+	public void resourceSetChanged(ResourceSetChangeEvent event) {	
+		editor.getDocument().getValidationJob().schedule();
+		setPartName(currentOperation.getFQName());
+	}
+
+	@Override
+	public Command transactionAboutToCommit(ResourceSetChangeEvent arg0) throws RollbackException {
+		return editedResourceProvider.refreshModel();
+	}
 	
+	@Override
+	public void dispose() {
+		TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);
+		domain.removeResourceSetListener(this);
+		currentOperation = null;
+		editor = null;
+		editorAccess = null;
+		editedResourceProvider = null;
+	}
 }

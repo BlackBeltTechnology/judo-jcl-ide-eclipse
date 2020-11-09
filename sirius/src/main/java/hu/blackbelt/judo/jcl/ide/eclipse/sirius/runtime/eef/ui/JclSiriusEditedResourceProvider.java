@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.jcl.ide.eclipse.sirius.runtime.eef.ui;
 
+import org.eclipse.emf.common.command.Command;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EcorePackage;
@@ -38,6 +39,12 @@ public class JclSiriusEditedResourceProvider implements IEditedResourceProvider 
 
 	private EObject currentOperation;
 
+	private XtextResourceSet resourceSet;
+
+	private Resource modelCopyResource;
+
+	private Resource selfPathResource;
+
 	public JclSiriusEditedResourceProvider(EObject self, Injector injector) {
 		this.currentOperation = self;
 		injector.injectMembers(this);
@@ -45,27 +52,31 @@ public class JclSiriusEditedResourceProvider implements IEditedResourceProvider 
 	
 	@Override
 	public XtextResource createResource() {
-		XtextResourceSet resourceSet = this.resourceSetProvider.get();
+		resourceSet = this.resourceSetProvider.get();
 		resourceSet.setClasspathURIContext(getClass());
-		EObject model = currentOperation;
-		while (!(model.eContainer() == null || model instanceof Model)) {
-			model = model.eContainer();
-		}		
-		Resource modelCopyResource = createModelCopyResource(model);
-		Resource selfPathResource = createSelfPathResource(model);
+		EObject model = getCurrentModelFromCurrentOperation();		
+		createModelCopyResource(model);
+		createSelfPathResource(model);
 		XtextResource xtextResource = createXtextResource();
 		addResources(resourceSet, modelCopyResource, selfPathResource, xtextResource);		
 		
 		return xtextResource;
 	}
+
+	private EObject getCurrentModelFromCurrentOperation() {
+		EObject model = currentOperation;
+		while (!(model.eContainer() == null || model instanceof Model)) {
+			model = model.eContainer();
+		}
+		return model;
+	}
 	
-	private Resource createModelCopyResource(EObject model) {
-		Resource modelResource = this.resourceFactory.createResource(URI.createURI("model_synthetic"));
+	private void createModelCopyResource(EObject model) {
+		modelCopyResource = this.resourceFactory.createResource(URI.createURI("model_synthetic"));
 		Copier copier = new EcoreUtil.Copier(false, false);
 		EObject modelCopy = copier.copy(model);
 		copier.copyReferences();
-		modelResource.getContents().add(modelCopy);
-		return modelResource;
+		modelCopyResource .getContents().add(modelCopy);
 	}
 
 	private XtextResource createXtextResource() {
@@ -74,14 +85,13 @@ public class JclSiriusEditedResourceProvider implements IEditedResourceProvider 
 		return xtextResource;
 	}
 
-	private Resource createSelfPathResource(EObject model) {
+	private void createSelfPathResource(EObject model) {
 		String fragmentPath = EcoreUtil.getRelativeURIFragmentPath(model, currentOperation);
 		SimpleAnyType wrapper = XMLTypeFactory.eINSTANCE.createSimpleAnyType();
 		wrapper.setInstanceType(EcorePackage.eINSTANCE.getEString());
 		wrapper.setValue(fragmentPath);
-		Resource selfPathResource = this.resourceFactory.createResource(URI.createURI("path_synthetic"));
+		selfPathResource = this.resourceFactory.createResource(URI.createURI("path_synthetic"));
 		selfPathResource.getContents().add(wrapper);
-		return selfPathResource;
 	}
 
 	private void addResources(XtextResourceSet resourceSet, Resource modelResource, Resource selfPathResource,
@@ -95,6 +105,23 @@ public class JclSiriusEditedResourceProvider implements IEditedResourceProvider 
 				resourceSet.getResources().add(selfPathResource);
 			}
 		});
+	}
+	
+	public Command refreshModel() {
+		EObject model = getCurrentModelFromCurrentOperation();
+		TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);		
+		Command command = new RecordingCommand(domain) {
+			@Override
+			protected void doExecute() {
+				resourceSet.getResources().remove(modelCopyResource);
+				resourceSet.getResources().remove(selfPathResource);
+				createModelCopyResource(model);
+				createSelfPathResource(model);
+				resourceSet.getResources().add(modelCopyResource);
+				resourceSet.getResources().add(selfPathResource);
+			}
+		};
+		return command;		
 	}
 
 }
