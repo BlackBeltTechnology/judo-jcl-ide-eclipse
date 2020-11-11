@@ -9,6 +9,7 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.ObjectExpression;
+import hu.blackbelt.judo.meta.expression.collection.ImmutableCollection;
 
 public class OperationProposalCollector {
 
@@ -18,13 +19,16 @@ public class OperationProposalCollector {
 			ObjectExpression objectExpression = (ObjectExpression) expression;
 			TransferObjectType objectType = (TransferObjectType) objectExpression
 					.getObjectType(proposalProvider.getExpressionModelAdapter());
-			result.addAll(getEntityCompletion(objectType));
+			result.addAll(getOperationNameCompletion(objectType));
 
+		} else if (expression instanceof ImmutableCollection) {
+			TransferObjectType objectType = (TransferObjectType) ((ImmutableCollection)expression).getObjectType(proposalProvider.getExpressionModelAdapter());
+			result.addAll(getOperationNameCompletion(objectType));			
 		}
 		return result;
 	}
 
-	private List<Proposal> getEntityCompletion(TransferObjectType objectType) {
+	private List<Proposal> getOperationNameCompletion(TransferObjectType objectType) {
 		return objectType.eContents().stream()
 				.filter(elem -> elem instanceof Operation)
 				.map(elem -> (Operation) elem)

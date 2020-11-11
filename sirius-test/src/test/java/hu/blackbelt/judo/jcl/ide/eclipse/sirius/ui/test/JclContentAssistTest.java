@@ -37,12 +37,10 @@ import hu.blackbelt.judo.meta.esm.namespace.util.builder.PackageBuilder;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.StaticData;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.GeneralizationBuilder;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.StaticDataBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import hu.blackbelt.judo.meta.esm.type.BooleanType;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
@@ -113,7 +111,7 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
         newBuilder().append(left).assertProposalAtCursor("demo::package1::es::E1");
         newBuilder().append(left).assertNoProposalAtCursor("e1s");
         left = "var demo::package1::es::E1[] e1s = E1";
-        newBuilder().append(left).assertText("demo::package1::es::E1");
+        newBuilder().append(left).assertProposal("demo::package1::es::E1");
     }
     
     @Test public void testFunctionCall() throws Exception {
