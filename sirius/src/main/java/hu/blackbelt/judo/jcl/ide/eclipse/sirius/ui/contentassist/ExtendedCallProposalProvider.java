@@ -9,7 +9,6 @@ import org.eclipse.emf.ecore.EObject;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.NamespaceElementProposalCollector;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 
 public class ExtendedCallProposalProvider extends AbstractProposalProvider<ScriptProposalProviderContext> {

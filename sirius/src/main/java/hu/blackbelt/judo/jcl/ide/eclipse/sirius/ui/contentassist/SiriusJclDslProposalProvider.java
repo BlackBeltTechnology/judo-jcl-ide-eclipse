@@ -37,6 +37,8 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 	private ScriptProposalProviderContext getProposalProviderContext(ContentAssistContext contentAssistContext) {
 		if (context == null) {
 			context = new ScriptProposalProviderContext(contentAssistContext);
+		} else {
+			context.setContentAssistContext(contentAssistContext);
 		}
 		return context;
 	}

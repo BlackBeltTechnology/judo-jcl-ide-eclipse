@@ -61,5 +61,4 @@ public class ScriptProposalProviderContext extends ExpressionProposalProviderCon
 		return result;
 	}
 
-
 }

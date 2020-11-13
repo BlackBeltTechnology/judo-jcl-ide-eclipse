@@ -3,10 +3,13 @@ package hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist;
 import java.util.ArrayList;
 import java.util.List;
 
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.ExpressionProposalProviderContext;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.FunctionProposal;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.FunctionProposalCollector;
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider.Proposal;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.expression.Expression;
+import hu.blackbelt.judo.meta.jql.jqldsl.FunctionCall;
 import hu.blackbelt.judo.meta.script.TypeReference;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext;
 
@@ -18,7 +21,8 @@ public class ScriptFunctionProposalCollector extends FunctionProposalCollector {
 			"CONTAINER", "ISDEFINED", "ISUNDEFINED" };
 
 	public ScriptFunctionProposalCollector(JclScriptBuildingContext<Operation> context) {
-		super(context);
+		super(context); 
+		// we need to initialize with the current context as expressions should be able to use script variables
 		for (String objectExpressionFunction : objectExpressionFunctions) {
 			expressionFunctionProposals.setFilter(objectExpressionFunction, exp -> !(exp instanceof TypeReference));
 		}
@@ -30,6 +34,11 @@ public class ScriptFunctionProposalCollector extends FunctionProposalCollector {
 		result.addAll(super.getFunctions(operandExpression));
 		result.addAll(scriptfunctionProposals.getFunctionsForExpression(operandExpression));
 		return result;
+	}
+	
+	@Override
+	public List<Proposal> getProposals(ExpressionProposalProviderContext context, FunctionCall functionCall) {
+		return super.getProposals(context, functionCall);
 	}
 
 }

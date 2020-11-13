@@ -15,6 +15,7 @@ import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement;
 import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration;
+import hu.blackbelt.judo.meta.jcl.jcldsl.DeclarationType;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
 
 public class ScriptQualifiedNameElementCompletionProvider extends AbstractProposalProvider<ScriptProposalProviderContext> {
@@ -33,6 +34,9 @@ public class ScriptQualifiedNameElementCompletionProvider extends AbstractPropos
 		if (xtextModel instanceof QualifiedName) {
 			// we are completing a qualified name segment
 			QualifiedName qName = (QualifiedName) xtextModel;
+			if (qName.eContainer() instanceof DeclarationType) {
+				createDeclarationTypeQNamePartCompletion(result, (DeclarationType) qName.eContainer());
+			}
 			if (qName.eContainer() instanceof Declaration) {
 				createDeclarationQNamePartCompletion(result, (Declaration) qName.eContainer());
 			} else {
@@ -52,16 +56,15 @@ public class ScriptQualifiedNameElementCompletionProvider extends AbstractPropos
 		return result;
 	}
 
+	private void createDeclarationTypeQNamePartCompletion(List<Proposal> result, DeclarationType declarationType) {
+		result.addAll(new ScriptNamespaceElementProposalCollector().getProposals(context, declarationType.getQName()));	
+	}
+
 	private void createDeclarationQNamePartCompletion(List<Proposal> result, Declaration declaration) {		
-		if (declaration.getName() == null) {
-			// left side
-			result.addAll(new ScriptNamespaceElementProposalCollector().getProposals(context, declaration.getType()));
-		} else {
-			// right side
-			result.addAll(new LocalVariablesProposalCollector(Proposal.MAX_PRIORITY).getProposals(context, xtextModel));
-			NamespaceElementProposalCollector proposalCollector = new ScriptNamespaceElementProposalCollector(DEFAULT_NAMESPACE_ELEMENTS);
-			result.addAll(proposalCollector.getProposals(context, null));
-		}
+		// right side
+		result.addAll(new LocalVariablesProposalCollector(Proposal.MAX_PRIORITY).getProposals(context, xtextModel));
+		NamespaceElementProposalCollector proposalCollector = new ScriptNamespaceElementProposalCollector(DEFAULT_NAMESPACE_ELEMENTS);
+		result.addAll(proposalCollector.getProposals(context, null));
 	}
 
 }
