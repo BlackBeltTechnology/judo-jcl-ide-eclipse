@@ -15,7 +15,7 @@ public class ScriptFunctionProposalCollector extends FunctionProposalCollector {
 	private ScriptFunctionProposals scriptfunctionProposals = new ScriptFunctionProposals();
 
 	private static String[] objectExpressionFunctions = new String[] {
-			"CONTAINER", "KINDOF", "ASTYPE", "TYPEOF", "ISDEFINED", "ISUNDEFINED" };
+			"CONTAINER", "ISDEFINED", "ISUNDEFINED" };
 
 	public ScriptFunctionProposalCollector(JclScriptBuildingContext<Operation> context) {
 		super(context);
