@@ -72,4 +72,14 @@
       id="hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorPart">
    </editor>
    </extension>
+   	<extension point="org.eclipse.ui.preferencePages">
+		<page
+			category="hu.blackbelt.judo.meta.jcl.JclDsl"
+			class="hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.SiriusJclExecutableExtensionFactory:org.eclipse.xtext.ui.validation.ValidatorPreferencePage"
+			id="hu.blackbelt.judo.meta.jcl.JclDsl.validator.preferencePage"
+			name="Errors/Warnings">
+			<keywordReference id="hu.blackbelt.judo.meta.jcl.ui.keyword_JclDsl"/>
+		</page>
+	</extension>
+   
 </plugin>

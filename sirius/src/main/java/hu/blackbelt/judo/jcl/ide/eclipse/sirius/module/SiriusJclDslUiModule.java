@@ -9,18 +9,20 @@ import org.eclipse.jface.text.source.ISourceViewer;
 import org.eclipse.jface.text.source.SourceViewerConfiguration;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
-import org.eclipse.xtext.ide.editor.contentassist.antlr.IContentAssistParser;
 import org.eclipse.xtext.ui.editor.contentassist.DefaultContentAssistantFactory;
 import org.eclipse.xtext.ui.editor.contentassist.IContentProposalProvider;
-import org.eclipse.xtext.ui.editor.contentassist.ITemplateAcceptor;
 import org.eclipse.xtext.ui.editor.contentassist.RepeatedContentAssistProcessor;
+import org.eclipse.xtext.ui.editor.reconciler.IReconcileStrategyFactory;
+import org.eclipse.xtext.ui.validation.AbstractValidatorConfigurationBlock;
 
-import com.google.inject.Inject;
+import com.google.inject.Binder;
 import com.google.inject.Singleton;
+import com.google.inject.name.Names;
 
 import hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist.SiriusJclDslProposalProvider;
+import hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.preferences.SiriusJclSpellingReconcileStrategy;
+import hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.preferences.SiriusJclValidatorConfigurationBlock;
 import hu.blackbelt.judo.meta.jcl.ui.AbstractJclDslUiModule;
-import hu.blackbelt.judo.meta.jcl.ide.contentassist.antlr.JclDslParser;
 
 /**
  * Use this class to register components to be used within the Eclipse IDE.
@@ -59,5 +61,15 @@ public class SiriusJclDslUiModule extends AbstractJclDslUiModule {
 			});
 		}
 	}
+	
+	public Class<? extends AbstractValidatorConfigurationBlock> bindAbstractValidatorConfigurationBlock() {
+		return SiriusJclValidatorConfigurationBlock.class;
+	} 
+	
+	public void configureSpellChecker(Binder binder) {
+		binder.bind(IReconcileStrategyFactory.class).annotatedWith(Names.named("spellChecker")) //$NON-NLS-1$
+		.to(SiriusJclSpellingReconcileStrategy.Factory.class);
+	}
+ 
 
 }
