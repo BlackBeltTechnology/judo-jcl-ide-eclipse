@@ -37,7 +37,7 @@ public class JclScriptBuildingValidator {
 				errors.add(new JclScriptBuildingValidationError(e.getMessage(), e.getJclObject()));
 			}
 		} catch (Exception e) {
-			errors.add(new JclScriptBuildingValidationError(e.getMessage(), null));
+			errors.add(new JclScriptBuildingValidationError(e.getMessage() == null ? e.toString() : e.getMessage(), null));
 		}
 		return errors;
 	}
