@@ -100,8 +100,7 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
         newBuilder().assertProposal("this");
         newBuilder().assertProposal("demo::package1");
         newBuilder().assertProposal("demo::package1::es::E1");
-        newBuilder().append("E1").assertProposal("demo::package1::es::E1");
-        newBuilder().append("Boo<|>").assertNoProposalAtCursor("demo::types::Boolean");
+        newBuilder().append("E1").assertProposal("demo::package1::es::E1");        
     }
     
     @Test public void testDeclarationRight() throws Exception {
