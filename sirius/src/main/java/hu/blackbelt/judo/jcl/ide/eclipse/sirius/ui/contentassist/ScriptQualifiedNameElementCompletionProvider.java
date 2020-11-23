@@ -1,11 +1,5 @@
 package hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-import org.eclipse.emf.ecore.EObject;
-
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.NamespaceElementProposalCollector;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
@@ -13,19 +7,24 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.Package;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
+import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement;
 import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration;
 import hu.blackbelt.judo.meta.jcl.jcldsl.DeclarationType;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
+import org.eclipse.emf.ecore.EObject;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class ScriptQualifiedNameElementCompletionProvider extends AbstractProposalProvider<ScriptProposalProviderContext> {
 
 	
-	private static final List<Class<? extends NamespaceElement>> DEFAULT_NAMESPACE_ELEMENTS = Arrays.asList(Package.class, TransferObjectType.class, ActorType.class, EnumerationType.class);
+	private static final List<Class<? extends NamespaceElement>> DEFAULT_NAMESPACE_ELEMENTS = Arrays.asList(Package.class, TransferObjectType.class, ActorType.class, EnumerationType.class, Primitive.class);
 
 	public ScriptQualifiedNameElementCompletionProvider(EObject model, ScriptProposalProviderContext context) {
-		super(model, context);
-		
+		super(model, context);		
 	}
 	
 	@Override
@@ -42,6 +41,8 @@ public class ScriptQualifiedNameElementCompletionProvider extends AbstractPropos
 			} else {
 				result.addAll(new ScriptNamespaceElementProposalCollector(DEFAULT_NAMESPACE_ELEMENTS).getProposals(context, qName));
 			}
+		} else if (xtextModel instanceof DeclarationType) {
+		    createDeclarationTypeQNamePartCompletion(result, (DeclarationType) xtextModel);
 		} else if (xtextModel instanceof Declaration) {
 			Declaration declaration = (Declaration) xtextModel;
 			createDeclarationQNamePartCompletion(result, declaration);

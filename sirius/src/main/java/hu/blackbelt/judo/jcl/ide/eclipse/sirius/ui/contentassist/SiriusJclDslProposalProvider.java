@@ -18,6 +18,7 @@ import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposa
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.EnumValueProposalProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.ExpressionProposalProviderContext;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.SiriusJqlDslCompletionProposalFactory;
+import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration;
 import hu.blackbelt.judo.meta.jcl.ui.contentassist.AbstractJclDslProposalProvider;
 
 public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
@@ -48,6 +49,18 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 			ICompletionProposalAcceptor acceptor) {
 		acceptProposals(new ScriptQualifiedNameElementCompletionProvider(model, getProposalProviderContext(context)), context,
 				acceptor);
+	}
+	
+	@Override
+	public void complete_DeclarationType(EObject model, RuleCall ruleCall, ContentAssistContext context, ICompletionProposalAcceptor acceptor) {
+	    EObject xtextModelForCompletion;
+	    if (model instanceof Declaration) {
+	        xtextModelForCompletion = ((Declaration) model).getType();
+	    } else {
+	        xtextModelForCompletion = model;
+	    }
+	    acceptProposals(new ScriptQualifiedNameElementCompletionProvider(xtextModelForCompletion, getProposalProviderContext(context)), context,
+                acceptor);
 	}
 
 	@Override

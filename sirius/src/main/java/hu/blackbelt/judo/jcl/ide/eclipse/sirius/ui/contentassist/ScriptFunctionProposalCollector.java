@@ -20,8 +20,8 @@ public class ScriptFunctionProposalCollector extends FunctionProposalCollector {
 	private static String[] objectExpressionFunctions = new String[] {
 			"CONTAINER", "ISDEFINED", "ISUNDEFINED" };
 
-	public ScriptFunctionProposalCollector(JclScriptBuildingContext<Operation> context) {
-		super(context); 
+	public ScriptFunctionProposalCollector(JclScriptBuildingContext<Operation> jclScriptBuildingContext, ExpressionProposalProviderContext expressionProposalProviderContext) {
+		super(jclScriptBuildingContext, expressionProposalProviderContext); 
 		// we need to initialize with the current context as expressions should be able to use script variables
 		for (String objectExpressionFunction : objectExpressionFunctions) {
 			expressionFunctionProposals.setFilter(objectExpressionFunction, exp -> !(exp instanceof TypeReference));
@@ -37,8 +37,8 @@ public class ScriptFunctionProposalCollector extends FunctionProposalCollector {
 	}
 	
 	@Override
-	public List<Proposal> getProposals(ExpressionProposalProviderContext context, FunctionCall functionCall) {
-		return super.getProposals(context, functionCall);
+	public List<Proposal> getProposals(FunctionCall functionCall) {
+		return super.getProposals(functionCall);
 	}
 
 }

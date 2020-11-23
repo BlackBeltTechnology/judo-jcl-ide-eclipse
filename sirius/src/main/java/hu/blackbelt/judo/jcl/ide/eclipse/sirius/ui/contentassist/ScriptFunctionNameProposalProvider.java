@@ -35,7 +35,7 @@ public class ScriptFunctionNameProposalProvider extends AbstractProposalProvider
 
 	private void addProposals(List<Proposal> proposals, FunctionCall functionCall) {
 		PartialScript<Operation> partialScript = context.createScript(functionCall);
-		List<Proposal> functionProposals = new ScriptFunctionProposalCollector(partialScript.getContext()).getProposals(context, functionCall);
+		List<Proposal> functionProposals = new ScriptFunctionProposalCollector(partialScript.getContext(), context).getProposals(functionCall);
 		proposals.addAll(functionProposals);
 	}
 
