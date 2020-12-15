@@ -79,12 +79,12 @@
         <tycho-version>1.7.0</tycho-version>
 		<eclipse-p2-base>https://download.eclipse.org/releases/2019-03</eclipse-p2-base>
 
-		<judo-meta-jcl-version>1.0.1.20201214_223255_7635d55_develop</judo-meta-jcl-version>
-		<judo-meta-jql-version>1.0.1.20201125_143435_95a0f3e_develop</judo-meta-jql-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20201214_224921_407fe5b_develop</judo-jql-ide-eclipse-version>
+		<judo-meta-jcl-version>1.0.1.20201215_202718_878203e_develop</judo-meta-jcl-version>
+		<judo-meta-jql-version>1.0.1.20201215_102632_cdf607f_develop</judo-meta-jql-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20201215_204218_0f3da06_develop</judo-jql-ide-eclipse-version>
         <judo-meta-esm-version>1.1.0.20201214_193226_a1d9058_develop</judo-meta-esm-version>
-        <judo-meta-expression-version>1.0.1.20201214_223234_e31f835_develop</judo-meta-expression-version>
-        <judo-meta-script-version>1.0.1.20201214_224916_2ffbbd1_develop</judo-meta-script-version>
+        <judo-meta-expression-version>1.0.1.20201215_202653_84b0362_develop</judo-meta-expression-version>
+        <judo-meta-script-version>1.0.1.20201215_204048_4f69267_develop</judo-meta-script-version>
         <judo-meta-measure-version>1.0.0.20201214_221400_7b0e8d4_develop</judo-meta-measure-version>
 
 
