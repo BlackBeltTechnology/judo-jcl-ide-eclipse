@@ -5,6 +5,7 @@ import org.eclipse.xtext.ui.editor.contentassist.ContentAssistContext;
 
 import hu.blackbelt.judo.jcl.ide.eclipse.sirius.model.ScriptBuilderProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.ExpressionProposalProviderContext;
+import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
@@ -44,13 +45,13 @@ public class ScriptProposalProviderContext extends ExpressionProposalProviderCon
 		while (!(part instanceof JclAction) && !(part instanceof Statement) && part != null) {
 			part = part.eContainer();
 		}		
-		PartialScript partialScript = scriptBuilderProvider.getScriptBuilder().createPartialScript(part, scriptBuilderProvider.getTypeName(), 
+		PartialScript partialScript = scriptBuilderProvider.getScriptBuilder().createPartialScript(part, scriptBuilderProvider.getTypeName((NamespaceElement) currentOperation.eContainer()), 
 				currentOperation.getName());
 		return partialScript;
 	}
 	
 	public PartialScript<Operation> createScript(String jclString) {
-		return scriptBuilderProvider.getScriptBuilder().createPartialScript(jclString, scriptBuilderProvider.getTypeName(), 
+		return scriptBuilderProvider.getScriptBuilder().createPartialScript(jclString, scriptBuilderProvider.getTypeName((NamespaceElement) currentOperation.eContainer()), 
 				currentOperation.getName());
 	}
 
