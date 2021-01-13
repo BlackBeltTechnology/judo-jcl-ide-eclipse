@@ -68,7 +68,7 @@
 	  </location>
 
  	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-script/1.0.1.20210113_215123_f6eaac3_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-script/1.0.1.20210113_220620_f6eaac3_develop"/>
 		  <unit id="hu.blackbelt.judo.meta.script.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.meta.script.adapter.esm.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.meta.script.builder.jcl.feature.feature.group" version="0.0.0"/>
@@ -80,7 +80,7 @@
 	  </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-jql-ide-eclipse/1.1.0.20210113_215319_39fe150_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-jql-ide-eclipse/1.1.0.20210113_220056_39fe150_develop"/>
 		  <unit id="hu.blackbelt.judo.jql.ide.eclipse.feature.feature.group" version="0.0.0"/>
 	  </location>
 
