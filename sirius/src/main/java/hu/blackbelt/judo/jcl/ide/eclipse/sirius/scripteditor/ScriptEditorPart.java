@@ -132,7 +132,7 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 
 	@Override
 	public boolean isAggregatePrecommitListener() {
-		return false;
+		return true;
 	}
 
 	@Override
@@ -154,8 +154,13 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 	}
 
 	@Override
-	public Command transactionAboutToCommit(ResourceSetChangeEvent arg0) throws RollbackException {
-		return editedResourceProvider.refreshModel();
+	public Command transactionAboutToCommit(ResourceSetChangeEvent event) throws RollbackException {
+		boolean isRootTransaction = event.getTransaction().getParent() == null;
+		if (isRootTransaction) {
+			return editedResourceProvider.refreshModel();	
+		} else {
+			return null;
+		}		
 	}
 	
 	@Override
