@@ -20,6 +20,7 @@ import org.eclipse.ui.IEditorSite;
 import org.eclipse.ui.PartInitException;
 import org.eclipse.ui.part.EditorPart;
 import org.eclipse.xtext.ui.editor.XtextSourceViewer;
+import org.eclipse.xtext.ui.editor.contentassist.IContentProposalProvider;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditor;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditorFactory;
 import org.eclipse.xtext.ui.editor.embedded.EmbeddedEditorModelAccess;
@@ -28,7 +29,10 @@ import com.google.inject.Injector;
 
 import hu.blackbelt.judo.jcl.ide.eclipse.sirius.JclSiriusLanguageInjector;
 import hu.blackbelt.judo.jcl.ide.eclipse.sirius.runtime.eef.ui.JclSiriusEditedResourceProvider;
+import hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist.SiriusJclDslProposalProvider;
+import hu.blackbelt.judo.jcl.ide.eclipse.sirius.validation.SiriusJclDslValidator;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.jcl.validation.JclDslValidator;
 
 public class ScriptEditorPart extends EditorPart implements ResourceSetListener {
 
@@ -38,6 +42,8 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 	private EmbeddedEditorModelAccess editorAccess;
 	private JclSiriusEditedResourceProvider editedResourceProvider;
 	private Operation currentOperation;
+
+	private Injector injector;
 
 	@Override
 	public void doSave(IProgressMonitor monitor) {
@@ -76,9 +82,11 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 	public void createPartControl(Composite parent) {
 		this.parent = parent;
 		this.currentOperation = getEditorInput().getOperation();
-		Injector injector = new JclSiriusLanguageInjector().getInjector();
+		injector = new JclSiriusLanguageInjector().getInjector();
 		EmbeddedEditorFactory factory = injector.getInstance(EmbeddedEditorFactory.class);
 		editedResourceProvider = new JclSiriusEditedResourceProvider(currentOperation, injector);
+		((SiriusJclDslValidator)injector.getInstance(JclDslValidator.class)).refreshModel();
+		((SiriusJclDslProposalProvider)injector.getInstance(IContentProposalProvider.class)).refreshModel();		
 		editor = factory.newEditor(this.editedResourceProvider).showErrorAndWarningAnnotations().withParent(parent);
 		XtextSourceViewer sourceViewer = editor.getViewer();
 		sourceViewer.addVerticalRulerColumn(new LineNumberRulerColumn());
@@ -138,7 +146,9 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 	}
 
 	@Override
-	public void resourceSetChanged(ResourceSetChangeEvent event) {	
+	public void resourceSetChanged(ResourceSetChangeEvent event) {
+		((SiriusJclDslValidator)injector.getInstance(JclDslValidator.class)).refreshModel();
+		((SiriusJclDslProposalProvider)injector.getInstance(IContentProposalProvider.class)).refreshModel();
 		editor.getDocument().getValidationJob().schedule();
 		setPartName(currentOperation.getFQName());
 	}
@@ -152,6 +162,7 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 	public void dispose() {
 		TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);
 		domain.removeResourceSetListener(this);
+		injector = null;
 		currentOperation = null;
 		editor = null;
 		editorAccess = null;

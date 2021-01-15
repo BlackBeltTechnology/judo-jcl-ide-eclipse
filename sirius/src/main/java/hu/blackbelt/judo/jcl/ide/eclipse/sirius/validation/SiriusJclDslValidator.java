@@ -6,6 +6,7 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.xtext.validation.Check;
 
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.model.ResourceHelper;
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.validation.JqlExpressionBuildingValidator;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction;
 import hu.blackbelt.judo.meta.jcl.validation.JclDslValidator;
 
@@ -13,8 +14,8 @@ public class SiriusJclDslValidator extends JclDslValidator {
 
 	public SiriusJclDslValidator() {
 	}
-	
-	private final JclScriptBuildingValidator jclScriptBuildingValidator = new JclScriptBuildingValidator();
+
+	private JclScriptBuildingValidator jclScriptBuildingValidator = new JclScriptBuildingValidator();
 
 	@Check
 	public void collectScriptBuildingErrors(JclAction call) {
@@ -31,5 +32,9 @@ public class SiriusJclDslValidator extends JclDslValidator {
 			}
 
 		}
+	}
+	
+	public void refreshModel() {
+		jclScriptBuildingValidator = new JclScriptBuildingValidator();
 	}
 }

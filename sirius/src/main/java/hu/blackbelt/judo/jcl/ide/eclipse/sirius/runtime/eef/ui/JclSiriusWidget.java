@@ -16,6 +16,11 @@ import org.eclipse.xtext.ui.editor.model.XtextDocument;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 
+import hu.blackbelt.judo.jcl.ide.eclipse.sirius.validation.SiriusJclDslValidator;
+import hu.blackbelt.judo.jql.ide.eclipse.sirius.validation.SiriusJqlDslValidator;
+import hu.blackbelt.judo.meta.jcl.validation.JclDslValidator;
+import hu.blackbelt.judo.meta.jql.validation.JqlDslValidator;
+
 public class JclSiriusWidget {
 
 	@Inject
@@ -42,7 +47,8 @@ public class JclSiriusWidget {
 
 	public void setValue(String newValue) {
 		if (newValue != null) {
-			this.editorAccess.updateModel(newValue);
+			((SiriusJclDslValidator)injector.getInstance(JclDslValidator.class)).refreshModel();			
+			this.editorAccess.updateModel(newValue);		
 			resetDirty();
 		}
 	}

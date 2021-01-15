@@ -128,5 +128,12 @@ public class SiriusJclDslProposalProvider extends AbstractJclDslProposalProvider
 	public IImageHelper getImageHelper() {
 		return imageHelper;
 	}
+	
+	/**
+	 * Must be called when the model changes.
+	 */
+	public void refreshModel() {
+		this.context = null;
+	}
 
 }

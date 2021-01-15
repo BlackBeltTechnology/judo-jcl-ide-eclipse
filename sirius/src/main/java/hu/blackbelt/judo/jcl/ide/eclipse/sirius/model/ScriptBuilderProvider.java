@@ -20,10 +20,7 @@ public class ScriptBuilderProvider extends ExpressionBuilderProvider {
 
 	public ScriptBuilderProvider(EObject currentTransferObject, boolean resolveDerived) {
 		super(currentTransferObject, EsmScriptExpressionModelAdapter.class, resolveDerived);
-		if (scriptBuilder == null) {
-			scriptBuilder = new JclScriptBuilder(expressionBuilder, new EsmScriptModelAdapter(modelAdapter));
-		}
-
+		scriptBuilder = new JclScriptBuilder(expressionBuilder, new EsmScriptModelAdapter(modelAdapter));
 	}
 	
 	public JclScriptBuilder getScriptBuilder() {
