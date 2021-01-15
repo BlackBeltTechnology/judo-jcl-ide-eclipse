@@ -14,21 +14,29 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 
 public class ScriptEditorAction implements IExternalJavaAction {
 
+	private static final String CURRENT_OPERATION = "currentOperation";
+
 	@Override
 	public void execute(Collection<? extends EObject> selections, Map<String, Object> parameters) {
 		try {
 			Operation op;
-			EObject selectedObject = selections.iterator().next();
-			if (selectedObject instanceof Operation) {
-				op = (Operation) selectedObject;
-			} else if (selectedObject instanceof DSemanticDecorator 
-					&& ((DSemanticDecorator)selectedObject).getTarget() instanceof Operation) {
-				op = (Operation) ((DSemanticDecorator)selectedObject).getTarget();				
+			if (parameters.containsKey(CURRENT_OPERATION)) {
+				op = (Operation) parameters.get(CURRENT_OPERATION);
 			} else {
-				throw new IllegalArgumentException("Selected object is not an operation");
+				EObject selectedObject = selections.iterator().next();
+				if (selectedObject instanceof Operation) {
+					op = (Operation) selectedObject;
+				} else if (selectedObject instanceof DSemanticDecorator 
+						&& ((DSemanticDecorator)selectedObject).getTarget() instanceof Operation) {
+					op = (Operation) ((DSemanticDecorator)selectedObject).getTarget();				
+				} else {
+					throw new IllegalArgumentException("Selected object is not an operation");
+				}
 			}
-			IEditorInput scriptEditorInput = new ScriptEditorInput(op);
-			PlatformUI.getWorkbench().getActiveWorkbenchWindow().getActivePage().openEditor(scriptEditorInput, "hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorPart");
+			if (op != null) {
+				IEditorInput scriptEditorInput = new ScriptEditorInput(op);
+				PlatformUI.getWorkbench().getActiveWorkbenchWindow().getActivePage().openEditor(scriptEditorInput, "hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorPart");
+			}
 		} catch (PartInitException e) {
 			throw new RuntimeException(e);
 		}		
