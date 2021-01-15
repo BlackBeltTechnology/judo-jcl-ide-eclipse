@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.sirius.tools.api.ui.IExternalJavaAction;
+import org.eclipse.sirius.viewpoint.DSemanticDecorator;
 import org.eclipse.ui.IEditorInput;
 import org.eclipse.ui.IViewPart;
 import org.eclipse.ui.PartInitException;
@@ -17,12 +18,20 @@ public class ScriptEditorAction implements IExternalJavaAction {
 	@Override
 	public void execute(Collection<? extends EObject> selections, Map<String, Object> parameters) {
 		try {
-			Operation op = (Operation) selections.iterator().next();
+			Operation op;
+			EObject selectedObject = selections.iterator().next();
+			if (selectedObject instanceof Operation) {
+				op = (Operation) selectedObject;
+			} else if (selectedObject instanceof DSemanticDecorator 
+					&& ((DSemanticDecorator)selectedObject).getTarget() instanceof Operation) {
+				op = (Operation) ((DSemanticDecorator)selectedObject).getTarget();				
+			} else {
+				throw new IllegalArgumentException("Selected object is not an operation");
+			}
 			IEditorInput scriptEditorInput = new ScriptEditorInput(op);
 			PlatformUI.getWorkbench().getActiveWorkbenchWindow().getActivePage().openEditor(scriptEditorInput, "hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor.ScriptEditorPart");
 		} catch (PartInitException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new RuntimeException(e);
 		}		
 	}
 
