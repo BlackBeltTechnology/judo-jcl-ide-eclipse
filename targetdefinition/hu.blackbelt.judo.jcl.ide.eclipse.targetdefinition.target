@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <?pde?>
-<target includeMode="feature" name="hu.blackbelt.judo.jcl.ide.eclipse.target" sequenceNumber="1607981243690">
+<target includeMode="feature" name="hu.blackbelt.judo.jcl.ide.eclipse.target" sequenceNumber="1610673339622">
   <locations>
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
       <repository location="https://download.eclipse.org/releases/2019-03"/>
@@ -68,7 +68,7 @@
 	  </location>
 
  	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-script/1.0.1.20210113_220620_f6eaac3_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-script/1.0.1.20210114_225828_80b5479_develop"/>
 		  <unit id="hu.blackbelt.judo.meta.script.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.meta.script.adapter.esm.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.meta.script.builder.jcl.feature.feature.group" version="0.0.0"/>
