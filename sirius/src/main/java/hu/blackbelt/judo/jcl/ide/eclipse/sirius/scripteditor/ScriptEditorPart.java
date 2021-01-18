@@ -2,6 +2,7 @@ package hu.blackbelt.judo.jcl.ide.eclipse.sirius.scripteditor;
 
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.emf.common.command.Command;
+import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.transaction.NotificationFilter;
 import org.eclipse.emf.transaction.RecordingCommand;
 import org.eclipse.emf.transaction.ResourceSetChangeEvent;
@@ -37,7 +38,7 @@ import hu.blackbelt.judo.meta.jcl.validation.JclDslValidator;
 public class ScriptEditorPart extends EditorPart implements ResourceSetListener {
 
 	private Composite parent;
-	
+
 	private EmbeddedEditor editor;
 	private EmbeddedEditorModelAccess editorAccess;
 	private JclSiriusEditedResourceProvider editedResourceProvider;
@@ -85,8 +86,8 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 		injector = new JclSiriusLanguageInjector().getInjector();
 		EmbeddedEditorFactory factory = injector.getInstance(EmbeddedEditorFactory.class);
 		editedResourceProvider = new JclSiriusEditedResourceProvider(currentOperation, injector);
-		((SiriusJclDslValidator)injector.getInstance(JclDslValidator.class)).refreshModel();
-		((SiriusJclDslProposalProvider)injector.getInstance(IContentProposalProvider.class)).refreshModel();		
+		((SiriusJclDslValidator) injector.getInstance(JclDslValidator.class)).refreshModel();
+		((SiriusJclDslProposalProvider) injector.getInstance(IContentProposalProvider.class)).refreshModel();
 		editor = factory.newEditor(this.editedResourceProvider).showErrorAndWarningAnnotations().withParent(parent);
 		XtextSourceViewer sourceViewer = editor.getViewer();
 		sourceViewer.addVerticalRulerColumn(new LineNumberRulerColumn());
@@ -95,7 +96,7 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 		editorAccess = editor.createPartialEditor();
 		editorAccess.updateModel(currentOperation.getBody());
 		editor.getViewer().setSelectedRange(0, 0);
-		setPartName(currentOperation.getFQName());		
+		setPartName(currentOperation.getFQName());
 		editor.getViewer().addTextListener(new ITextListener() {
 			@Override
 			public void textChanged(TextEvent event) {
@@ -109,6 +110,7 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 
 	@Override
 	public void setFocus() {
+		parent.setFocus();
 	}
 
 	public String getText() {
@@ -147,8 +149,8 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 
 	@Override
 	public void resourceSetChanged(ResourceSetChangeEvent event) {
-		((SiriusJclDslValidator)injector.getInstance(JclDslValidator.class)).refreshModel();
-		((SiriusJclDslProposalProvider)injector.getInstance(IContentProposalProvider.class)).refreshModel();
+		((SiriusJclDslValidator) injector.getInstance(JclDslValidator.class)).refreshModel();
+		((SiriusJclDslProposalProvider) injector.getInstance(IContentProposalProvider.class)).refreshModel();
 		editor.getDocument().getValidationJob().schedule();
 		setPartName(currentOperation.getFQName());
 	}
@@ -157,16 +159,26 @@ public class ScriptEditorPart extends EditorPart implements ResourceSetListener 
 	public Command transactionAboutToCommit(ResourceSetChangeEvent event) throws RollbackException {
 		boolean isRootTransaction = event.getTransaction().getParent() == null;
 		if (isRootTransaction) {
-			return editedResourceProvider.refreshModel();	
+			for (Notification notification : event.getNotifications()) {
+				if (notification.getEventType() == Notification.REMOVE
+						&& editedResourceProvider.getCurrentOperation().equals(notification.getOldValue())) {
+					event.getEditingDomain().removeResourceSetListener(this);
+					getSite().getPage().closeEditor(this, false);
+					return null;
+				}
+			}
+			return editedResourceProvider.refreshModel();
 		} else {
 			return null;
-		}		
+		}
 	}
-	
+
 	@Override
 	public void dispose() {
 		TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);
-		domain.removeResourceSetListener(this);
+		if (domain != null) {
+			domain.removeResourceSetListener(this);
+		}
 		injector = null;
 		currentOperation = null;
 		editor = null;

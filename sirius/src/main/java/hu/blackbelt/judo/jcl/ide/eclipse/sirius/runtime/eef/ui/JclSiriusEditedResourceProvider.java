@@ -124,4 +124,8 @@ public class JclSiriusEditedResourceProvider implements IEditedResourceProvider 
 		return command;		
 	}
 
+	public EObject getCurrentOperation() {
+		return currentOperation;
+	}
+
 }
