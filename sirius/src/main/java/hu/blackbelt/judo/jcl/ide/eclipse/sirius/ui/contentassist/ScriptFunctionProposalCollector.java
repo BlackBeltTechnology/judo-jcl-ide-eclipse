@@ -17,8 +17,13 @@ public class ScriptFunctionProposalCollector extends FunctionProposalCollector {
 
 	private ScriptFunctionProposals scriptfunctionProposals = new ScriptFunctionProposals();
 
+	/* TypeReferences are also act as a kind of ObjectExpression, but the following are not valid for those. */
 	private static String[] objectExpressionFunctions = new String[] {
 			"CONTAINER", "ISDEFINED", "ISUNDEFINED" };
+	
+	private static String[] unsupportedFunctions = new String[] {
+	        "TYPEOF", "KINDOF", "ASTYPE", "ASCOLLECTION", "CONTAINER"
+	};
 
 	public ScriptFunctionProposalCollector(JclScriptBuildingContext<Operation> jclScriptBuildingContext, ExpressionProposalProviderContext expressionProposalProviderContext) {
 		super(jclScriptBuildingContext, expressionProposalProviderContext); 
@@ -26,6 +31,10 @@ public class ScriptFunctionProposalCollector extends FunctionProposalCollector {
 		for (String objectExpressionFunction : objectExpressionFunctions) {
 			expressionFunctionProposals.setFilter(objectExpressionFunction, exp -> !(exp instanceof TypeReference));
 		}
+        for (String unsupportedFunction : unsupportedFunctions) {
+            expressionFunctionProposals.setFilter(unsupportedFunction, exp -> false);
+        }
+        		
 	}
 
 	@Override
