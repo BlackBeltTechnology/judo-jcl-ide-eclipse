@@ -9,6 +9,7 @@ import java.util.function.BiFunction;
 
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.xtext.ui.editor.contentassist.IContentProposalProvider;
 import org.eclipse.jface.text.contentassist.ICompletionProposal;
 import org.eclipse.xtext.resource.IResourceFactory;
 import org.eclipse.xtext.resource.XtextResource;
@@ -22,8 +23,9 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import com.google.inject.Inject;
+import com.google.inject.Injector;
 import com.google.inject.Provider;
-
+import hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.contentassist.SiriusJclDslProposalProvider;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.model.ResourceHelper;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.testsupport.SiriusContentAssistTestSupport;
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.testsupport.SiriusContentAssistTestSupport.InteractiveDialog;
@@ -53,6 +55,9 @@ import hu.blackbelt.judo.meta.esm.type.util.builder.*;
 public class JclContentAssistTest extends AbstractContentAssistTest {
 
     private SiriusContentAssistTestSupport helper;
+    
+    @Inject
+    Injector injector;
     
     private Model testModel() { 
     	BooleanType booleanType = BooleanTypeBuilder.create().withName("Boolean").build();
@@ -180,6 +185,7 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
         modelResource.getContents().add(helper.getModel());
         set.getResources().add(modelResource);
         set.getResources().add(ResourceHelper.createCurrentElementPathResource(helper.getModel(), currentElement, resourceFactory));
+        ((SiriusJclDslProposalProvider)injector.getInstance(IContentProposalProvider.class)).refreshModel();        
         return resource;
     }
 
