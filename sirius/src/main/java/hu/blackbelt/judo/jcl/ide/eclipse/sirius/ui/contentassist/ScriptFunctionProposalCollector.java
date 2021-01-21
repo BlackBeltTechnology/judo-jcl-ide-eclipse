@@ -11,6 +11,7 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.jql.jqldsl.FunctionCall;
 import hu.blackbelt.judo.meta.script.TypeReference;
+import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext;
 
 public class ScriptFunctionProposalCollector extends FunctionProposalCollector {
@@ -21,18 +22,14 @@ public class ScriptFunctionProposalCollector extends FunctionProposalCollector {
 	private static String[] objectExpressionFunctions = new String[] {
 			"CONTAINER", "ISDEFINED", "ISUNDEFINED" };
 	
-	private static String[] unsupportedFunctions = new String[] {
-	        "TYPEOF", "KINDOF", "ASTYPE", "ASCOLLECTION", "CONTAINER"
-	};
-
 	public ScriptFunctionProposalCollector(JclScriptBuildingContext<Operation> jclScriptBuildingContext, ExpressionProposalProviderContext expressionProposalProviderContext) {
 		super(jclScriptBuildingContext, expressionProposalProviderContext); 
 		// we need to initialize with the current context as expressions should be able to use script variables
 		for (String objectExpressionFunction : objectExpressionFunctions) {
 			expressionFunctionProposals.setFilter(objectExpressionFunction, exp -> !(exp instanceof TypeReference));
 		}
-        for (String unsupportedFunction : unsupportedFunctions) {
-            expressionFunctionProposals.setFilter(unsupportedFunction, exp -> false);
+        for (String unsupportedFunction : JclScriptBuilder.unsupportedFunctions) {
+            expressionFunctionProposals.setFilter(unsupportedFunction.toUpperCase(), exp -> false);
         }
         		
 	}
