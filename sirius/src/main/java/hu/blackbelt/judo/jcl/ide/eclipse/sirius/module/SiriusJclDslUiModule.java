@@ -9,6 +9,7 @@ import org.eclipse.jface.text.source.ISourceViewer;
 import org.eclipse.jface.text.source.SourceViewerConfiguration;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
+import org.eclipse.xtext.service.SingletonBinding;
 import org.eclipse.xtext.ui.editor.contentassist.DefaultContentAssistantFactory;
 import org.eclipse.xtext.ui.editor.contentassist.IContentProposalProvider;
 import org.eclipse.xtext.ui.editor.contentassist.RepeatedContentAssistProcessor;
@@ -34,7 +35,7 @@ public class SiriusJclDslUiModule extends AbstractJclDslUiModule {
 	}
 
 	@Override
-	@Singleton
+	@SingletonBinding(eager = true)
 	public Class<? extends IContentProposalProvider> bindIContentProposalProvider() {
 		return SiriusJclDslProposalProvider.class;
 	}
