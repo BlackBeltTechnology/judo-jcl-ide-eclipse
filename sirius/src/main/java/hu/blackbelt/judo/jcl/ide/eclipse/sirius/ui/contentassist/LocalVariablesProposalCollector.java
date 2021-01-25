@@ -29,9 +29,9 @@ public class LocalVariablesProposalCollector {
 			partialScript = context.createScript(model);
 		}
 		if (partialScript != null) {
-			Collection<Variable> variables = partialScript.getContext().getVariables();
+			Collection<Variable> variables = partialScript.getScopedContext().getVariables();
+			// add variables except the currently declared one
 			for (Variable variable : variables) {
-				// add variables except the currently declared one
 				if (!(model instanceof Declaration && variable.getName().equals(((Declaration)model).getName()))) {
 					result.add(new Proposal.Builder().withText(variable.getName()).withPriority(basePriority).build());
 				}

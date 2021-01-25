@@ -9,6 +9,7 @@ import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.FunctionProposa
 import hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist.AbstractProposalProvider.Proposal;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.expression.Expression;
+import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.jql.jqldsl.FunctionCall;
 import hu.blackbelt.judo.meta.script.TypeReference;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
@@ -22,7 +23,7 @@ public class ScriptFunctionProposalCollector extends FunctionProposalCollector {
 	private static String[] objectExpressionFunctions = new String[] {
 			"CONTAINER", "ISDEFINED", "ISUNDEFINED" };
 	
-	public ScriptFunctionProposalCollector(JclScriptBuildingContext<Operation> jclScriptBuildingContext, ExpressionProposalProviderContext expressionProposalProviderContext) {
+	public ScriptFunctionProposalCollector(ExpressionBuildingVariableResolver jclScriptBuildingContext, ExpressionProposalProviderContext expressionProposalProviderContext) {
 		super(jclScriptBuildingContext, expressionProposalProviderContext); 
 		// we need to initialize with the current context as expressions should be able to use script variables
 		for (String objectExpressionFunction : objectExpressionFunctions) {

@@ -56,9 +56,9 @@ public class ScriptProposalProviderContext extends ExpressionProposalProviderCon
 	}
 
 	public Expression createExpression(JqlExpression jqlExpression, PartialScript<Operation> partialScript) {
-		addLambdaVariablesToScope(jqlExpression, partialScript.getContext());
-		Expression result = super.createExpression(jqlExpression, partialScript.getContext());
-		popLambdaVariablesFromScope(partialScript.getContext());
+		addLambdaVariablesToScope(jqlExpression, partialScript.getScopedContext());
+		Expression result = super.createExpression(jqlExpression, partialScript.getScopedContext());
+		popLambdaVariablesFromScope(partialScript.getScopedContext());
 		return result;
 	}
 
