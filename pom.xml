@@ -72,6 +72,7 @@
 
         <epsilon-runtime-version>1.4.0.20210919_103207_8f2ef01_develop</epsilon-runtime-version>
         <epsilon-runtime-eclipse-version>1.4.0.20210919_133947_3330a32_develop</epsilon-runtime-eclipse-version>
+		<judo-epp-common-version>4.19.0.20210706_170220_0c21c18_develop</judo-epp-common-version>
 
         <src.dir>src/main/java</src.dir>
 
