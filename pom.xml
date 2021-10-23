@@ -91,7 +91,7 @@
         <judo-meta-measure-version>1.0.0.20210919_141554_2ebeb8e_develop</judo-meta-measure-version>
 
         <!-- Xtend / Xcore -->
-        <xtext-version>2.25.0</xtext-version>
+        <xtext-version>2.18.0</xtext-version>
         <slf4j-version>1.6.6</slf4j-version>
 
     </properties>
@@ -403,6 +403,25 @@
                                 		</versionRange>
                                 		<goals>
                                 			<goal>target-platform</goal>
+                                		</goals>
+                                	</pluginExecutionFilter>
+                                	<action>
+                                		<ignore></ignore>
+                                	</action>
+                                </pluginExecution>
+                                <pluginExecution>
+                                	<pluginExecutionFilter>
+                                		<groupId>
+                                			org.codehaus.mojo
+                                		</groupId>
+                                		<artifactId>
+                                			flatten-maven-plugin
+                                		</artifactId>
+                                		<versionRange>
+                                			[1.1.0,)
+                                		</versionRange>
+                                		<goals>
+                                			<goal>flatten</goal>
                                 		</goals>
                                 	</pluginExecutionFilter>
                                 	<action>
