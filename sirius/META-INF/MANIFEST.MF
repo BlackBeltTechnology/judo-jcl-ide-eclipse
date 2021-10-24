@@ -28,7 +28,7 @@ Require-Bundle: org.eclipse.ui,
  hu.blackbelt.judo.meta.jql.ide.ui,
  hu.blackbelt.judo.meta.jcl.ide.common,
  hu.blackbelt.judo.jql.ide.eclipse.sirius
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-11
 Automatic-Module-Name: hu.blackbelt.judo.jcl.ide.eclipse.sirius
 Bundle-ActivationPolicy: lazy
 Import-Package: hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist,
