@@ -608,9 +608,7 @@
                 <module>sirius</module>
                 <module>feature</module>
                 <module>site</module>
-                <!--
                 <module>sirius-test</module>
-                -->
             </modules>
         </profile>
 
