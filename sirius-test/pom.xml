@@ -14,8 +14,16 @@
     <name>Judo :: Jcl :: Ide :: JCL IDE Sirius Integration Tests</name>
     <description>Judo Jcl Model Test</description>
 
-    <dependencies>
+    <build>
+        <plugins>
+                <plugin>
+                    <groupId>org.eclipse.xtend</groupId>
+                    <artifactId>xtend-maven-plugin</artifactId>
+                </plugin>
+        </plugins>
+    </build>
 
+    <dependencies>
         <dependency>
             <groupId>hu.blackbelt.judo</groupId>
             <artifactId>hu.blackbelt.judo.jcl.ide.eclipse.sirius</artifactId>
