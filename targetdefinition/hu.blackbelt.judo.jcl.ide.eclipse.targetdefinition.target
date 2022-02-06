@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <?pde?>
-<target includeMode="feature" name="hu.blackbelt.judo.jcl.ide.eclipse.target" sequenceNumber="1632040799312">
+<target includeMode="feature" name="hu.blackbelt.judo.jcl.ide.eclipse.target" sequenceNumber="1644156309524">
   <locations>
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-      <repository location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.19.0.20211022_122608_10e6ef76_develop"/>
+      <repository location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.22.0.20220204_230123_41dcda45_feature_JNG_3516_UpdateEclipse"/>
       <unit id="org.eclipse.e4.rcp.feature.group" version="0.0.0"/>
       <unit id="org.eclipse.e4.rcp.source.feature.group" version="0.0.0"/>
       <unit id="org.eclipse.draw2d.feature.group" version="0.0.0"/>

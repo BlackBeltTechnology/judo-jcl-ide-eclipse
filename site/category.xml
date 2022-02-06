@@ -21,6 +21,7 @@
       </description>
    </category-def>
 
+   <!--
    <repository-reference location="https://download.eclipse.org/epsilon/updates/1.5/" enabled="true" />
    <repository-reference location="https://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/" enabled="true" />
    <repository-reference location="https://nexus.judo.technology/repository/p2/emf-genmodel-generator/1.0.0" enabled="true" />
@@ -32,5 +33,6 @@
    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.0.0.20211026_224159_45ec6190_develop" enabled="true" />
    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.1.20220125_200948_b08da7b8_develop" enabled="true" />
    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-script/1.0.1.20220125_201659_3e58740d_develop" enabled="true" />
+   -->
 
 </site>
