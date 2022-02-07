@@ -81,13 +81,13 @@
         <maven.compiler.target>11</maven.compiler.target>
         <tycho-version>2.5.0</tycho-version>
 
-		<judo-meta-jcl-version>1.0.1.20211207_172208_f23190a2_develop</judo-meta-jcl-version>
-        <judo-meta-jql-version>1.0.1.20211206_195827_8fd4a654_develop</judo-meta-jql-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20220125_201704_bbfdf181_develop</judo-jql-ide-eclipse-version>
-        <judo-meta-esm-version>1.1.0.20220125_092550_53412789_develop</judo-meta-esm-version>
-        <judo-meta-expression-version>1.0.1.20220125_200948_b08da7b8_develop</judo-meta-expression-version>
-        <judo-meta-script-version>1.0.1.20220125_201659_3e58740d_develop</judo-meta-script-version>
-        <judo-meta-measure-version>1.0.0.20211026_224159_45ec6190_develop</judo-meta-measure-version>
+		<judo-meta-jcl-version>1.0.1.20220206_215148_4b145487_feature_JNG_3516_UpdateEclipse</judo-meta-jcl-version>
+        <judo-meta-jql-version>1.0.1.20220206_214900_787b2fdb_feature_JNG_3516_UpdateEclipse</judo-meta-jql-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20220207_004200_6fd7dd7d_feature_JNG_3516_UpdateEclipse</judo-jql-ide-eclipse-version>
+        <judo-meta-esm-version>1.1.0.20220206_213617_a9cab066_feature_JNG_3516_UpdateEclipse</judo-meta-esm-version>
+        <judo-meta-expression-version>1.0.1.20220206_235914_802d05bd_feature_JNG_3516_UpdateEclipse</judo-meta-expression-version>
+        <judo-meta-script-version>1.0.1.20220207_000550_d693ee17_feature_JNG_3516_UpdateEclipse</judo-meta-script-version>
+        <judo-meta-measure-version>1.0.0.20220206_224524_91085024_feature_JNG_3516_UpdateEclipse</judo-meta-measure-version>
 
         <!-- Xtend / Xcore -->
         <xtext-version>2.22.0</xtext-version>
