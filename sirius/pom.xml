@@ -11,7 +11,7 @@
 	</parent>
 
 	<artifactId>hu.blackbelt.judo.jcl.ide.eclipse.sirius</artifactId>
-    <name>Judo :: Jql :: Model :: JCL IDE Sirius Integration</name>
+    <name>Judo :: Jcl :: Model :: JCL IDE Sirius Integration</name>
 
 	<packaging>eclipse-plugin</packaging>
 
