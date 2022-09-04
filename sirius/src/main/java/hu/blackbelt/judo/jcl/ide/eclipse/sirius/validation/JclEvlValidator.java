@@ -34,6 +34,7 @@ public class JclEvlValidator {
 						diagnostic.getLine(), diagnostic.getColumn())).collect(Collectors.joining(", "));
 
 			} catch (Exception e) {
+				e.printStackTrace(System.out);
 				errors = e.getMessage();
 			}
 		}
