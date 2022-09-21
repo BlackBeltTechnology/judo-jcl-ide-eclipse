@@ -73,7 +73,7 @@
 
         <epsilon-runtime-version>1.5.0</epsilon-runtime-version>
         <epsilon-runtime-eclipse-version>1.5.0.20220916_075622</epsilon-runtime-eclipse-version>
-		<judo-epp-common-version>4.23.0.20220617_120427_1e370db3_develop</judo-epp-common-version>
+		<judo-epp-common-version>4.23.0.20220919_071730</judo-epp-common-version>
 
         <src.dir>src/main/java</src.dir>
 
@@ -732,6 +732,7 @@
 							<serverId>ossrh</serverId>
 							<nexusUrl>https://oss.sonatype.org/</nexusUrl>
 							<autoReleaseAfterClose>true</autoReleaseAfterClose>
+                            <stagingProgressTimeoutMinutes>15</stagingProgressTimeoutMinutes>
 						</configuration>
 					</plugin>
 
