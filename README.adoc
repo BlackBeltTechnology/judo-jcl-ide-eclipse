@@ -1,1 +1,14 @@
-# judo-jcl-ide-eclipse
+= judo-jcl-ide-eclipse
+
+image::https://github.com/BlackBeltTechnology/judo-jcl-ide-eclipse/actions/workflows/build.yml/badge.svg?branch=develop[link="https://github.com/BlackBeltTechnology/judo-jcl-ide-eclipse/actions/workflows/build.yml" float="center"]
+
+JCL (JUDO Control Language) code support plugin
+
+== Contributing to the project
+
+Everyone is welcome to contribute to judo-jcl-ide-eclipse! As a starter, please read the corresponding link:CONTRIBUTING.adoc[CONTRIBUTING] guide for details!
+
+
+== License
+
+This project is licensed under the https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.txt[Eclipse Public License 2.0].
