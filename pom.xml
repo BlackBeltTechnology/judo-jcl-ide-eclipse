@@ -81,13 +81,13 @@
         <maven.compiler.target>17</maven.compiler.target>
         <tycho-version>2.7.5</tycho-version>
 
-        <judo-meta-jcl-version>1.0.2.20230131_041233_a6a825c7_develop</judo-meta-jcl-version>
+        <judo-meta-jcl-version>1.0.2.20230224_013757_a6a825c7_develop</judo-meta-jcl-version>
         <judo-meta-jql-version>1.0.4.20230131_040907_eb2d118a_develop</judo-meta-jql-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20230217_041025_28f1a31f_develop</judo-jql-ide-eclipse-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20230224_040926_aa302387_develop</judo-jql-ide-eclipse-version>
         <judo-meta-esm-version>1.1.1.20230216_132639_2e2105e8_develop</judo-meta-esm-version>
-        <judo-meta-expression-version>1.0.5.20230201_041534_ffcfa727_develop</judo-meta-expression-version>
-        <judo-meta-expression-esm-version>1.0.2.20230217_040803_6a8f457e_develop</judo-meta-expression-esm-version>
-        <judo-meta-script-version>1.0.2.20230217_041024_c4dfbb11_develop</judo-meta-script-version>
+        <judo-meta-expression-version>1.0.5.20230223_142148_3596885b_develop</judo-meta-expression-version>
+        <judo-meta-expression-esm-version>1.0.2.20230224_040753_995e4d60_develop</judo-meta-expression-esm-version>
+        <judo-meta-script-version>1.0.2.20230224_041000_45fb4743_develop</judo-meta-script-version>
         <judo-meta-measure-version>1.0.2.20230207_042013_39921fb5_develop</judo-meta-measure-version>
 
         <!-- Xtend / Xcore -->
