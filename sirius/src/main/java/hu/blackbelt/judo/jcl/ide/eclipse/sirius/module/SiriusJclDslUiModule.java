@@ -9,13 +9,13 @@ package hu.blackbelt.judo.jcl.ide.eclipse.sirius.module;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
- * 
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
  * with the GNU Classpath Exception which is
  * available at https://www.gnu.org/software/classpath/license.html.
- * 
+ *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  * #L%
  */
@@ -50,47 +50,47 @@ import hu.blackbelt.judo.meta.jcl.ui.AbstractJclDslUiModule;
  */
 public class SiriusJclDslUiModule extends AbstractJclDslUiModule {
 
-	public SiriusJclDslUiModule(AbstractUIPlugin plugin) {
-		super(plugin);
-	}
+    public SiriusJclDslUiModule(AbstractUIPlugin plugin) {
+        super(plugin);
+    }
 
-	@Override
-	@SingletonBinding(eager = true)
-	public Class<? extends IContentProposalProvider> bindIContentProposalProvider() {
-		return SiriusJclDslProposalProvider.class;
-	}
+    @Override
+    @SingletonBinding(eager = true)
+    public Class<? extends IContentProposalProvider> bindIContentProposalProvider() {
+        return SiriusJclDslProposalProvider.class;
+    }
 
-	public java.lang.Class<? extends org.eclipse.jface.text.contentassist.IContentAssistProcessor> bindIContentAssistProcessor() {
-		return RepeatedContentAssistProcessor.class;
-	};
-	
-	public java.lang.Class<? extends org.eclipse.xtext.ui.editor.contentassist.IContentAssistantFactory> bindIContentAssistantFactory() {
-		return JclContentAssistantFactory.class;		
-	};
-	
-	public static class JclContentAssistantFactory extends DefaultContentAssistantFactory {
-		@Override
-		protected void configureContentAssistant(ContentAssistant assistant, SourceViewerConfiguration configuration,
-				ISourceViewer sourceViewer) {
-			super.configureContentAssistant(assistant, configuration, sourceViewer);
-			assistant.setInformationControlCreator(new IInformationControlCreator() {
+    public java.lang.Class<? extends org.eclipse.jface.text.contentassist.IContentAssistProcessor> bindIContentAssistProcessor() {
+        return RepeatedContentAssistProcessor.class;
+    };
 
-				@Override
-				public IInformationControl createInformationControl(Shell parent) {
-					return new DefaultInformationControl(parent, new HTMLTextPresenter(false));
-				}
-			});
-		}
-	}
-	
-	public Class<? extends AbstractValidatorConfigurationBlock> bindAbstractValidatorConfigurationBlock() {
-		return SiriusJclValidatorConfigurationBlock.class;
-	} 
-	
-	public void configureSpellChecker(Binder binder) {
-		binder.bind(IReconcileStrategyFactory.class).annotatedWith(Names.named("spellChecker")) //$NON-NLS-1$
-		.to(SiriusJclSpellingReconcileStrategy.Factory.class);
-	}
- 
+    public java.lang.Class<? extends org.eclipse.xtext.ui.editor.contentassist.IContentAssistantFactory> bindIContentAssistantFactory() {
+        return JclContentAssistantFactory.class;
+    };
+
+    public static class JclContentAssistantFactory extends DefaultContentAssistantFactory {
+        @Override
+        protected void configureContentAssistant(ContentAssistant assistant, SourceViewerConfiguration configuration,
+                ISourceViewer sourceViewer) {
+            super.configureContentAssistant(assistant, configuration, sourceViewer);
+            assistant.setInformationControlCreator(new IInformationControlCreator() {
+
+                @Override
+                public IInformationControl createInformationControl(Shell parent) {
+                    return new DefaultInformationControl(parent, new HTMLTextPresenter(false));
+                }
+            });
+        }
+    }
+
+    public Class<? extends AbstractValidatorConfigurationBlock> bindAbstractValidatorConfigurationBlock() {
+        return SiriusJclValidatorConfigurationBlock.class;
+    }
+
+    public void configureSpellChecker(Binder binder) {
+        binder.bind(IReconcileStrategyFactory.class).annotatedWith(Names.named("spellChecker")) //$NON-NLS-1$
+        .to(SiriusJclSpellingReconcileStrategy.Factory.class);
+    }
+
 
 }

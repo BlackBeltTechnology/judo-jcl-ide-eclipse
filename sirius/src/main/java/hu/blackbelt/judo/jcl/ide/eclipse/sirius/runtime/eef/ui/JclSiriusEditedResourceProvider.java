@@ -9,13 +9,13 @@ package hu.blackbelt.judo.jcl.ide.eclipse.sirius.runtime.eef.ui;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
- * 
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
  * with the GNU Classpath Exception which is
  * available at https://www.gnu.org/software/classpath/license.html.
- * 
+ *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  * #L%
  */
@@ -47,105 +47,105 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 
 public class JclSiriusEditedResourceProvider implements IEditedResourceProvider {
 
-	@Inject
-	private Provider<XtextResourceSet> resourceSetProvider;
-	
-	@Inject
-	private IResourceFactory resourceFactory;
-	
-	@Inject
-	@Named(Constants.FILE_EXTENSIONS)
-	private String fileExtension;
+    @Inject
+    private Provider<XtextResourceSet> resourceSetProvider;
 
-	private EObject currentOperation;
+    @Inject
+    private IResourceFactory resourceFactory;
 
-	private XtextResourceSet resourceSet;
+    @Inject
+    @Named(Constants.FILE_EXTENSIONS)
+    private String fileExtension;
 
-	private Resource modelCopyResource;
+    private EObject currentOperation;
 
-	private Resource selfPathResource;
+    private XtextResourceSet resourceSet;
 
-	public JclSiriusEditedResourceProvider(EObject self, Injector injector) {
-		this.currentOperation = self;
-		injector.injectMembers(this);
-	}
-	
-	@Override
-	public XtextResource createResource() {
-		resourceSet = this.resourceSetProvider.get();
-		resourceSet.setClasspathURIContext(getClass());
-		EObject model = getCurrentModelFromCurrentOperation();		
-		createModelCopyResource(model);
-		createSelfPathResource(model);
-		XtextResource xtextResource = createXtextResource();
-		addResources(resourceSet, modelCopyResource, selfPathResource, xtextResource);		
-		
-		return xtextResource;
-	}
+    private Resource modelCopyResource;
 
-	private EObject getCurrentModelFromCurrentOperation() {
-		EObject model = currentOperation;
-		while (!(model.eContainer() == null || model instanceof Model)) {
-			model = model.eContainer();
-		}
-		return model;
-	}
-	
-	private void createModelCopyResource(EObject model) {
-		modelCopyResource = this.resourceFactory.createResource(URI.createURI("model_synthetic"));
-		Copier copier = new EcoreUtil.Copier(false, false);
-		EObject modelCopy = copier.copy(model);
-		copier.copyReferences();
-		modelCopyResource .getContents().add(modelCopy);
-	}
+    private Resource selfPathResource;
 
-	private XtextResource createXtextResource() {
-		XtextResource xtextResource = (XtextResource) this.resourceFactory
-				.createResource(URI.createURI("jcl_synthetic." + this.fileExtension));
-		return xtextResource;
-	}
+    public JclSiriusEditedResourceProvider(EObject self, Injector injector) {
+        this.currentOperation = self;
+        injector.injectMembers(this);
+    }
 
-	private void createSelfPathResource(EObject model) {
-		String fragmentPath = EcoreUtil.getRelativeURIFragmentPath(model, currentOperation);
-		SimpleAnyType wrapper = XMLTypeFactory.eINSTANCE.createSimpleAnyType();
-		wrapper.setInstanceType(EcorePackage.eINSTANCE.getEString());
-		wrapper.setValue(fragmentPath);
-		selfPathResource = this.resourceFactory.createResource(URI.createURI("path_synthetic"));
-		selfPathResource.getContents().add(wrapper);
-	}
+    @Override
+    public XtextResource createResource() {
+        resourceSet = this.resourceSetProvider.get();
+        resourceSet.setClasspathURIContext(getClass());
+        EObject model = getCurrentModelFromCurrentOperation();
+        createModelCopyResource(model);
+        createSelfPathResource(model);
+        XtextResource xtextResource = createXtextResource();
+        addResources(resourceSet, modelCopyResource, selfPathResource, xtextResource);
 
-	private void addResources(XtextResourceSet resourceSet, Resource modelResource, Resource selfPathResource,
-			XtextResource xtextResource) {
-		TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);
-		domain.getCommandStack().execute(new RecordingCommand(domain) {
-			@Override
-			protected void doExecute() {
-				resourceSet.getResources().add(xtextResource);
-				resourceSet.getResources().add(modelResource);
-				resourceSet.getResources().add(selfPathResource);
-			}
-		});
-	}
-	
-	public Command refreshModel() {
-		EObject model = getCurrentModelFromCurrentOperation();
-		TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);		
-		Command command = new RecordingCommand(domain) {
-			@Override
-			protected void doExecute() {
-				resourceSet.getResources().remove(modelCopyResource);
-				resourceSet.getResources().remove(selfPathResource);
-				createModelCopyResource(model);
-				createSelfPathResource(model);
-				resourceSet.getResources().add(modelCopyResource);
-				resourceSet.getResources().add(selfPathResource);
-			}
-		};
-		return command;		
-	}
+        return xtextResource;
+    }
 
-	public EObject getCurrentOperation() {
-		return currentOperation;
-	}
+    private EObject getCurrentModelFromCurrentOperation() {
+        EObject model = currentOperation;
+        while (!(model.eContainer() == null || model instanceof Model)) {
+            model = model.eContainer();
+        }
+        return model;
+    }
+
+    private void createModelCopyResource(EObject model) {
+        modelCopyResource = this.resourceFactory.createResource(URI.createURI("model_synthetic"));
+        Copier copier = new EcoreUtil.Copier(false, false);
+        EObject modelCopy = copier.copy(model);
+        copier.copyReferences();
+        modelCopyResource .getContents().add(modelCopy);
+    }
+
+    private XtextResource createXtextResource() {
+        XtextResource xtextResource = (XtextResource) this.resourceFactory
+                .createResource(URI.createURI("jcl_synthetic." + this.fileExtension));
+        return xtextResource;
+    }
+
+    private void createSelfPathResource(EObject model) {
+        String fragmentPath = EcoreUtil.getRelativeURIFragmentPath(model, currentOperation);
+        SimpleAnyType wrapper = XMLTypeFactory.eINSTANCE.createSimpleAnyType();
+        wrapper.setInstanceType(EcorePackage.eINSTANCE.getEString());
+        wrapper.setValue(fragmentPath);
+        selfPathResource = this.resourceFactory.createResource(URI.createURI("path_synthetic"));
+        selfPathResource.getContents().add(wrapper);
+    }
+
+    private void addResources(XtextResourceSet resourceSet, Resource modelResource, Resource selfPathResource,
+            XtextResource xtextResource) {
+        TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);
+        domain.getCommandStack().execute(new RecordingCommand(domain) {
+            @Override
+            protected void doExecute() {
+                resourceSet.getResources().add(xtextResource);
+                resourceSet.getResources().add(modelResource);
+                resourceSet.getResources().add(selfPathResource);
+            }
+        });
+    }
+
+    public Command refreshModel() {
+        EObject model = getCurrentModelFromCurrentOperation();
+        TransactionalEditingDomain domain = TransactionUtil.getEditingDomain(currentOperation);
+        Command command = new RecordingCommand(domain) {
+            @Override
+            protected void doExecute() {
+                resourceSet.getResources().remove(modelCopyResource);
+                resourceSet.getResources().remove(selfPathResource);
+                createModelCopyResource(model);
+                createSelfPathResource(model);
+                resourceSet.getResources().add(modelCopyResource);
+                resourceSet.getResources().add(selfPathResource);
+            }
+        };
+        return command;
+    }
+
+    public EObject getCurrentOperation() {
+        return currentOperation;
+    }
 
 }

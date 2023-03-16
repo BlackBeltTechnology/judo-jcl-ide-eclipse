@@ -7,11 +7,11 @@ import com.google.inject.Injector;
 import hu.blackbelt.judo.jcl.ide.eclipse.sirius.Activator;
 
 public class JclSiriusUiInjectorProvider implements IInjectorProvider {
-	
-	@Override
-	public Injector getInjector() {
-		Injector result = Activator.getDefault().getInjector();
-		return result;
-	}
+
+    @Override
+    public Injector getInjector() {
+        Injector result = Activator.getDefault().getInjector();
+        return result;
+    }
 
 }
