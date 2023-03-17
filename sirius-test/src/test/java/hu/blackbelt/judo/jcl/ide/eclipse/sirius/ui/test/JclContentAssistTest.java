@@ -55,48 +55,48 @@ import hu.blackbelt.judo.meta.esm.type.util.builder.*;
 public class JclContentAssistTest extends AbstractContentAssistTest {
 
     private SiriusContentAssistTestSupport helper;
-    
+
     @Inject
     Injector injector;
-    
-    private Model testModel() { 
-    	BooleanType booleanType = BooleanTypeBuilder.create().withName("Boolean").build();
-    	StringType stringType = StringTypeBuilder.create().withName("String").build();
+
+    private Model testModel() {
+        BooleanType booleanType = BooleanTypeBuilder.create().withName("Boolean").build();
+        StringType stringType = StringTypeBuilder.create().withName("String").build();
         DateType dateType = DateTypeBuilder.create().withName("Date").build();
-    	EnumerationType countryType = EnumerationTypeBuilder.create()
-        		.withName("Country")
-        		.withMembers(EnumerationMemberBuilder.create().withName("HU").withOrdinal(1).build(),
-        				EnumerationMemberBuilder.create().withName("RO").withOrdinal(3).build())
-        		.build();
-    	Package types = PackageBuilder.create().withName("types")
-    			.withElements(booleanType, stringType, countryType, dateType).build();
-    	EntityType e1 = EntityTypeBuilder.create().withName("E1")
-			.withAttributes(DataMemberBuilder.create().withName("boolean1").withDataType(booleanType).build())
-			.withOperations(OperationBuilder.create().withName("op1").withBody("")).build();
-    	EntityType e2 = EntityTypeBuilder.create().withName("E2")
-    			.withAttributes(DataMemberBuilder.create().withName("boolean2").withDataType(booleanType).build(),
-    					DataMemberBuilder.create().withName("string2").withDataType(stringType).build()).build();
-    	TransferObjectType uto1 = TransferObjectTypeBuilder.create()
-    			.withName("Uto1")
-    			.withAttributes(
-    					DataMemberBuilder.create()
-    					.withName("e1b1")
-    					.withGetterExpression("demo::package1::es::E1!any().boolean1")
-    					.withDataType(booleanType).build()).build();
-    	ActorType actor = ActorTypeBuilder.create().withName("Actor").withPrincipal(e1).build();
-    	EntityType e1Child = EntityTypeBuilder.create().withName("Child")
-    			.withGeneralizations(GeneralizationBuilder.create().withTarget(e1)).build();    	
-    	Package package1 = PackageBuilder.create().withName("package1").withElements(
-    			actor,
-    			PackageBuilder.create().withName("es").withElements(e1, e2, e1Child, uto1).build()).build();
-    	Package package2 = PackageBuilder.create().withName("package2").build();
-    	Model model = ModelBuilder.create().withName("demo").withElements(types, package1, package2).build();
-    	return model;
+        EnumerationType countryType = EnumerationTypeBuilder.create()
+                .withName("Country")
+                .withMembers(EnumerationMemberBuilder.create().withName("HU").withOrdinal(1).build(),
+                        EnumerationMemberBuilder.create().withName("RO").withOrdinal(3).build())
+                .build();
+        Package types = PackageBuilder.create().withName("types")
+                .withElements(booleanType, stringType, countryType, dateType).build();
+        EntityType e1 = EntityTypeBuilder.create().withName("E1")
+            .withAttributes(DataMemberBuilder.create().withName("boolean1").withDataType(booleanType).build())
+            .withOperations(OperationBuilder.create().withName("op1").withBody("")).build();
+        EntityType e2 = EntityTypeBuilder.create().withName("E2")
+                .withAttributes(DataMemberBuilder.create().withName("boolean2").withDataType(booleanType).build(),
+                        DataMemberBuilder.create().withName("string2").withDataType(stringType).build()).build();
+        TransferObjectType uto1 = TransferObjectTypeBuilder.create()
+                .withName("Uto1")
+                .withAttributes(
+                        DataMemberBuilder.create()
+                        .withName("e1b1")
+                        .withGetterExpression("demo::package1::es::E1!any().boolean1")
+                        .withDataType(booleanType).build()).build();
+        ActorType actor = ActorTypeBuilder.create().withName("Actor").withPrincipal(e1).build();
+        EntityType e1Child = EntityTypeBuilder.create().withName("Child")
+                .withGeneralizations(GeneralizationBuilder.create().withTarget(e1)).build();
+        Package package1 = PackageBuilder.create().withName("package1").withElements(
+                actor,
+                PackageBuilder.create().withName("es").withElements(e1, e2, e1Child, uto1).build()).build();
+        Package package2 = PackageBuilder.create().withName("package2").build();
+        Model model = ModelBuilder.create().withName("demo").withElements(types, package1, package2).build();
+        return model;
     }
-    
+
     @BeforeEach
     public void createModel() throws IOException, URISyntaxException {
-    	helper = new SiriusContentAssistTestSupport(testModel());
+        helper = new SiriusContentAssistTestSupport(testModel());
         NamedElement entityType = helper.getModel().getElementByName("demo::package1::es::E1");
         currentElement = ((EntityType)entityType).getOperations().stream().filter(it -> it.getName().equals("op1")).findFirst().get();
     }
@@ -105,9 +105,9 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
         newBuilder().assertProposal("this");
         newBuilder().assertProposal("demo::package1");
         newBuilder().assertProposal("demo::package1::es::E1");
-        newBuilder().append("E1").assertProposal("demo::package1::es::E1");        
+        newBuilder().append("E1").assertProposal("demo::package1::es::E1");
     }
-    
+
     @Test public void testDeclarationRight() throws Exception {
         String left = "var demo::package1::es::E1[] e1s = <|>";
         newBuilder().append(left).assertProposalAtCursor("this");
@@ -116,18 +116,18 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
         left = "var demo::package1::es::E1[] e1s = E1";
         newBuilder().append(left).assertProposal("demo::package1::es::E1");
     }
-    
+
     @Test public void testFunctionCall() throws Exception {
-        String text = 
+        String text =
             "var demo::package1::es::E2[] e2s_1 = demo::package1::es::E2!sort()\n"+
             "var demo::package1::es::E2[] e2s_2 = demo::package1::es::E2!sort(e | e2s_1!any().";
         newBuilder().append(text).assertProposal("boolean2");
-        text = 
+        text =
             "var demo::package1::es::E1[] e1s = demo::package1::es::E2!sort()\n"+
             "var demo::package1::es::E1 e1 = e1s!any()\n"+
             "var demo::package1::es::E2[] e2s = e1.";
         newBuilder().append(text).assertProposal("boolean1");
-        text = 
+        text =
             "var demo::package1::es::E1[] e1s = demo::package1::es::E2!sort()\n"+
             "var demo::package1::es::E1 e1 = e1s!sort(e | e.";
         newBuilder().append(text).assertProposal("op1()");
@@ -155,37 +155,37 @@ public class JclContentAssistTest extends AbstractContentAssistTest {
     BiFunction<String, Integer, List<ICompletionProposal>> completionListSupplier = new BiFunction<String, Integer, List<ICompletionProposal>>() {
 
         @Override public List<ICompletionProposal> apply(String text, Integer cursorPosition) {
-        	
+
             ICompletionProposal[] proposals;
-			try {
-				proposals = newBuilder().append(text).computeCompletionProposals(cursorPosition);
-				return Arrays.asList(proposals);
-			} catch (Exception e) {
-				throw new RuntimeException(e);
-			}
+            try {
+                proposals = newBuilder().append(text).computeCompletionProposals(cursorPosition);
+                return Arrays.asList(proposals);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
         }
 
     };
-    
+
     Operation currentElement;
 
-    
+
     @Override public XtextResource getResourceFor(InputStream stream) {
         XtextResourceSet set = resourceSetProvider.get();
         super.initializeTypeProvider(set);
         Resource result = resourceFactory.createResource(URI.createURI("Test.jcl"));
         try {
-			result.load(stream, null);
-		} catch (IOException e) {
-			throw new RuntimeException(e);
-		}
+            result.load(stream, null);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         set.getResources().add(result);
         XtextResource resource = (XtextResource) result;
         Resource modelResource = resource.getResourceSet().createResource(URI.createURI("model_synthetic"));
         modelResource.getContents().add(helper.getModel());
         set.getResources().add(modelResource);
         set.getResources().add(ResourceHelper.createCurrentElementPathResource(helper.getModel(), currentElement, resourceFactory));
-        ((SiriusJclDslProposalProvider)injector.getInstance(IContentProposalProvider.class)).refreshModel();        
+        ((SiriusJclDslProposalProvider)injector.getInstance(IContentProposalProvider.class)).refreshModel();
         return resource;
     }
 
