@@ -87,7 +87,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
 
-        <tycho-version>2.7.5</tycho-version>
+        <tycho-version>4.0.1</tycho-version>
 
         <judo-meta-jcl-version>1.0.2.20230816_013404_46e9b342_develop</judo-meta-jcl-version>
         <judo-meta-jql-version>1.0.4.20230816_013037_b402dee2_develop</judo-meta-jql-version>
@@ -197,11 +197,6 @@
             <plugin>
                 <groupId>org.eclipse.tycho</groupId>
                 <artifactId>tycho-versions-plugin</artifactId>
-            </plugin>
-
-            <plugin>
-                <groupId>org.eclipse.tycho.extras</groupId>
-                <artifactId>tycho-source-feature-plugin</artifactId>
             </plugin>
 
             <plugin>
@@ -525,27 +520,13 @@
                     <groupId>org.eclipse.tycho</groupId>
                     <artifactId>tycho-source-plugin</artifactId>
                     <version>${tycho-version}</version>
-
                     <executions>
                         <execution>
                             <id>plugin-source</id>
                             <goals>
                                 <goal>plugin-source</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                </plugin>
-
-                <plugin>
-                    <groupId>org.eclipse.tycho.extras</groupId>
-                    <artifactId>tycho-source-feature-plugin</artifactId>
-                    <version>${tycho-version}</version>
-                    <executions>
-                        <execution>
-                            <id>source-feature</id>
-                            <phase>package</phase>
-                            <goals>
-                                <goal>source-feature</goal>
+                                <goal>feature-source</goal>
+                                <goal>generate-pde-source-header</goal>
                             </goals>
                         </execution>
                     </executions>
