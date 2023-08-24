@@ -55,7 +55,7 @@ Import-Package: hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist,
  org.eclipse.sirius.tools.api.ui,
  org.eclipse.sirius.viewpoint,
  org.eclipse.ui.texteditor.spelling,
- org.slf4j;version="1.7.2"
+ org.slf4j;version="(1.6,3]"
 Export-Package: hu.blackbelt.judo.jcl.ide.eclipse.sirius,
  hu.blackbelt.judo.jcl.ide.eclipse.sirius.model,
  hu.blackbelt.judo.jcl.ide.eclipse.sirius.module,
