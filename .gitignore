@@ -57,3 +57,5 @@ wercker.env
 *.orig
 .release
 **/.flattened-pom.xml
+**/.tycho-consumer-pom.xml
+
