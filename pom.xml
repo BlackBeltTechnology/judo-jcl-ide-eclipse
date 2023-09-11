@@ -70,6 +70,7 @@
 
     <properties>
         <revision>1.1.0-SNAPSHOT</revision>
+        <qualifier>-SNAPSHOT</qualifier>
         <project-shortname>judo-jcl-ide-eclipse</project-shortname>
 		<project-repositoryId>BlackBeltTechnology/judo-jcl-ide-eclipse
 		</project-repositoryId>
@@ -87,7 +88,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
 
-        <tycho-version>4.0.1</tycho-version>
+        <tycho-version>4.0.2</tycho-version>
 
         <judo-meta-jcl-version>1.0.2.20230907_041549_4b6494ea_develop</judo-meta-jcl-version>
         <judo-meta-jql-version>1.0.4.20230907_040817_9ec3c48b_develop</judo-meta-jql-version>
@@ -720,7 +721,7 @@
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-            <version>1.2.11</version>
+            <version>1.4.11</version>
         </dependency>
         <dependency>
             <groupId>org.eclipse.emf</groupId>
