@@ -96,7 +96,7 @@
         <judo-meta-esm-version>1.2.0.20240710_103046_df9d8534_develop</judo-meta-esm-version>
         <judo-meta-expression-version>1.0.5.20240414_043040_426cab39_develop</judo-meta-expression-version>
         <judo-meta-expression-esm-version>1.0.2.20240711_040651_4c8ddf7a_develop</judo-meta-expression-esm-version>
-        <judo-meta-script-version>1.0.2.20240711_041144_bf67657c_develop</judo-meta-script-version>
+        <judo-meta-script-version>1.0.2.20240711_080256_355f83ba_develop</judo-meta-script-version>
         <judo-meta-measure-version>1.0.2.20240414_042420_a2e6a9e7_develop</judo-meta-measure-version>
 
         <!-- Xtend / Xcore -->
