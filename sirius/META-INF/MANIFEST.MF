@@ -36,7 +36,7 @@ Require-Bundle: org.eclipse.ui,
  hu.blackbelt.judo.meta.script.model,
  hu.blackbelt.judo.meta.script.model.adapter.esm,
  hu.blackbelt.judo.meta.measure.model
-Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-RequiredExecutionEnvironment: JavaSE-21
 Automatic-Module-Name: hu.blackbelt.judo.jcl.ide.eclipse.sirius
 Bundle-ActivationPolicy: lazy
 Import-Package: hu.blackbelt.judo.jql.ide.eclipse.sirius.ui.contentassist,
