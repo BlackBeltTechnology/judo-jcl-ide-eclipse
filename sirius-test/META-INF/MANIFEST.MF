@@ -18,7 +18,7 @@ Require-Bundle: org.eclipse.core.runtime,
  hu.blackbelt.judo.jql.ide.eclipse.sirius,
  hu.blackbelt.judo.meta.esm.model,
  hu.blackbelt.judo.meta.jcl.ide.ui
-Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-RequiredExecutionEnvironment: JavaSE-21
 Export-Package: hu.blackbelt.judo.jcl.ide.eclipse.sirius.ui.test
 Import-Package: org.hamcrest.core,
  org.junit.jupiter.api,
