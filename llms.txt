@@ -29,6 +29,11 @@ Key facts:
 
 - [sirius-test/META-INF/MANIFEST.MF](sirius-test/META-INF/MANIFEST.MF): Content assist tests (currently disabled in root pom.xml)
 
+## Depends on
+
+- [judo-meta-jcl](../../models/judo-meta-jcl): models/judo-meta-jcl
+- [judo-meta-script](../../models/judo-meta-script): models/judo-meta-script
+
 ## Optional
 
 - [LICENSE.txt](LICENSE.txt): Eclipse Public License 2.0 license text
