@@ -31,8 +31,8 @@ Key facts:
 
 ## Depends on
 
-- [judo-meta-jcl](../../models/judo-meta-jcl): models/judo-meta-jcl
-- [judo-meta-script](../../models/judo-meta-script): models/judo-meta-script
+- [judo-meta-jcl](../../models/judo-meta-jcl): JCL metamodel — typed expression and statement DSL extending JQL
+- [judo-meta-script](../../models/judo-meta-script): Script metamodel — typed scripting language with ASM/ESM adapters
 
 ## Optional
 
