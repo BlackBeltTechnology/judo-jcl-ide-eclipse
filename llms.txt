@@ -1,0 +1,41 @@
+# JUDO JCL IDE Eclipse
+
+> Eclipse IDE plugin that integrates JCL (JUDO Configuration Language) script editing into the Sirius-based JUDO modeler, providing embedded Xtext editors with syntax highlighting, smart content assistance, and multi-layer validation.
+
+Key facts:
+- Java 21 (Zulu JDK), Maven 3.8.x with Tycho 4.0.13 (Eclipse/OSGi plugin packaging)
+- Multi-module project: 4 modules (sirius, feature, site, sirius-test)
+- Core frameworks: Xtext 2.39.0, Eclipse Sirius/EEF, Epsilon 2.8.0, Eclipse EMF, Google Guice
+- JUDO meta dependencies: judo-meta-jcl, judo-meta-jql, judo-meta-esm, judo-meta-expression, judo-meta-script, judo-meta-measure
+- License: Eclipse Public License 2.0 (EPL-2.0)
+
+## Docs
+
+- [README.md](README.md): Project overview, architecture diagrams, module structure, and build commands
+- [AGENTS.md](AGENTS.md): Developer guide with directory structure, build commands, coding conventions, and key configuration files
+- [CONTRIBUTING.md](CONTRIBUTING.md): Contribution guidelines
+- [.github/CIFLOW.md](.github/CIFLOW.md): CI/CD pipeline details, branching strategy, and version numbering
+
+## Modules — Plugin
+
+- [sirius/META-INF/MANIFEST.MF](sirius/META-INF/MANIFEST.MF): Core Eclipse plugin — Xtext-based script editors, Sirius/EEF integration, content assist providers, validation pipeline, and Guice DI configuration
+
+## Modules — Packaging
+
+- [feature/feature.xml](feature/feature.xml): Eclipse feature descriptor listing included plugins for Eclipse installation
+- [site/category.xml](site/category.xml): P2 update site repository for distributing the plugin via Eclipse update mechanism
+
+## Modules — Test
+
+- [sirius-test/META-INF/MANIFEST.MF](sirius-test/META-INF/MANIFEST.MF): Content assist tests (currently disabled in root pom.xml)
+
+## Depends on
+
+- [judo-meta-jcl](../../models/judo-meta-jcl): JCL metamodel — typed expression and statement DSL extending JQL
+- [judo-meta-script](../../models/judo-meta-script): Script metamodel — typed scripting language with ASM/ESM adapters
+
+## Optional
+
+- [LICENSE.txt](LICENSE.txt): Eclipse Public License 2.0 license text
+- [.github/workflows/build.yml](.github/workflows/build.yml): CI/CD build pipeline
+- [pom.xml](pom.xml): Root POM with module declarations, P2 repositories, dependency versions, and Maven profiles
