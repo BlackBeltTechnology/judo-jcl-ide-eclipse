@@ -135,7 +135,6 @@ flowchart TD
 |----------|---------|---------|
 | `delete-old-draft-releases.yml` | Scheduled | Cleans up old draft releases |
 | `bump-version.yml` | Manual | Bumps version numbers |
-| `build-dependabot.yml` | Dependabot PRs | Handles security update PRs |
 | `jira-description-to-pr.yml` | PR creation | Links JIRA issue descriptions to PRs |
 | `sync-labels.yml` | Scheduled | Synchronizes GitHub labels |
 
