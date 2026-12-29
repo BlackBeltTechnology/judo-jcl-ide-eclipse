@@ -86,10 +86,10 @@ judo-jcl-ide-eclipse/
 - **Maven 3.8.x** with `./mvnw` wrapper
 - **Tycho 4.0.13** — Eclipse/OSGi build, P2 repository management
 - **Xtend Maven Plugin** — Xtend code generation
-- **JaCoCo 0.8.12** — Code coverage
+- **JaCoCo 0.8.16** — Code coverage
 - **SonarQube** — Code quality metrics (sonar.judo.technology)
 - **Flatten Maven Plugin 1.1.0** — CI-friendly POM flattening for `${revision}` support
-- **Lombok 1.18.34** — Java boilerplate reduction
+- **Lombok 1.18.48** — Java boilerplate reduction
 - **JUnit 5.8.1** — Testing framework
 
 ## Build Commands
